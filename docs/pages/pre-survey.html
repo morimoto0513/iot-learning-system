@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事前アンケート案内 | IoT体験学習教材</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="site-title">IoT体験学習教材</a>
+      <nav class="header-nav" aria-label="ページ移動">
+        <a href="../index.html">トップへ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="step-progress-bar">
+    <div class="step-progress-inner">
+      <span class="step-badge">STEP 1 / 9</span>
+      <span class="step-title-text">事前アンケート案内</span>
+    </div>
+  </div>
+
+  <main class="learning-main">
+    <section class="page-banner">
+      <p class="section-label">PRE-SURVEY</p>
+      <h1>事前アンケート案内</h1>
+      <p>学習を始める前に、現在のIoTに関する知識やイメージについて回答します。</p>
+    </section>
+
+    <section class="placeholder-card">
+      <span class="placeholder-tag">構成用ベースページ（詳細内容は後日追加）</span>
+      <h2>事前アンケート</h2>
+      <p>
+        アンケートの目的や回答方法のご案内をここに掲載します。<br>
+        準備ができたら、下のボタンから学習を開始してください。
+      </p>
+
+      <div class="external-link-area">
+        <button id="open-pre-survey-btn" class="secondary-button" type="button">
+          事前アンケートを開く
+        </button>
+        <p id="survey-notice" class="development-message" aria-live="polite"></p>
+      </div>
+
+      <a href="./basics.html" class="primary-button">
+        学習を始める（次へ）
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>IoT体験学習教材</p>
+    <small>Web教材と実物デバイスで学ぶIoTの仕組み</small>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script>
+    "use strict";
+    document.getElementById("open-pre-survey-btn").addEventListener("click", () => {
+      const url = typeof IOT_APP_CONFIG !== "undefined" ? IOT_APP_CONFIG.surveys.preSurveyUrl : "";
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        document.getElementById("survey-notice").textContent =
+          "※ アンケートURLは準備中です（docs/js/config.js で設定できます）。";
+      }
+    });
+  </script>
+</body>
+</html>
