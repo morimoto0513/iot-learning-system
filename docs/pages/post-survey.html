@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事後アンケート案内 | IoT体験学習教材</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="site-title">IoT体験学習教材</a>
+      <nav class="header-nav" aria-label="ページ移動">
+        <a href="../index.html">トップへ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="step-progress-bar">
+    <div class="step-progress-inner">
+      <span class="step-badge">STEP 9 / 9</span>
+      <span class="step-title-text">事後アンケート案内</span>
+    </div>
+  </div>
+
+  <main class="learning-main">
+    <section class="page-banner">
+      <p class="section-label">POST-SURVEY</p>
+      <h1>事後アンケート案内</h1>
+      <p>すべての学習と体験お疲れさまでした。最後に事後アンケートへの回答をお願いします。</p>
+    </section>
+
+    <section class="placeholder-card">
+      <span class="placeholder-tag">構成用ベースページ（詳細内容は後日追加）</span>
+      <h2>事後アンケート</h2>
+      <p>
+        教材の感想・学習効果・IoTへの興味の変化・ゲームの印象についてのアンケート案内をここに掲載します。
+      </p>
+
+      <div class="external-link-area">
+        <button id="open-post-survey-btn" class="primary-button" type="button">
+          事後アンケートを開く
+        </button>
+        <p id="post-survey-notice" class="development-message" aria-live="polite"></p>
+      </div>
+
+      <a href="../index.html" class="secondary-button">
+        トップページへ戻る
+      </a>
+    </section>
+
+    <div class="page-nav-actions">
+      <a href="./quiz-after.html" class="secondary-button">← 前のページへ</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>IoT体験学習教材</p>
+    <small>Web教材と実物デバイスで学ぶIoTの仕組み</small>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script>
+    "use strict";
+    document.getElementById("open-post-survey-btn").addEventListener("click", () => {
+      const url = typeof IOT_APP_CONFIG !== "undefined" ? IOT_APP_CONFIG.surveys.postSurveyUrl : "";
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        document.getElementById("post-survey-notice").textContent =
+          "※ アンケートURLは準備中です（docs/js/config.js で設定できます）。";
+      }
+    });
+  </script>
+</body>
+</html>
