@@ -6,29 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("bottom-start-button")
   ];
 
-  const developmentMessage = document.getElementById(
-    "development-message"
-  );
-
-  const showDevelopmentMessage = () => {
-    if (!developmentMessage) {
-      return;
-    }
-
-    developmentMessage.textContent =
-      "次の学習ページは現在作成中です。";
-
-    developmentMessage.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  };
-
   startButtons.forEach((button) => {
     if (!button) {
       return;
     }
 
-    button.addEventListener("click", showDevelopmentMessage);
+    button.addEventListener("click", () => {
+      window.location.href = "./pages/pre-survey.html";
+    });
   });
 });
