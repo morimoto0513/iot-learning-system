@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲーム説明 | IoT体験学習教材</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+  <style>
+    /* PowerPoint風スライド専用スタイル */
+    .slide-deck {
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-large);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .slide-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--color-border);
+      background: linear-gradient(90deg, var(--color-primary-light), var(--color-secondary-light));
+      gap: 16px;
+    }
+
+    .slide-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: var(--color-surface);
+      background: var(--color-primary-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 2px solid var(--color-primary-dark);
+      border-radius: 50%;
+      background: var(--color-surface);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .slide-dot.is-active {
+      background: var(--color-primary-dark);
+      transform: scale(1.2);
+    }
+
+    .slide-stage {
+      min-height: 430px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-panel {
+      display: none;
+      animation: slideFadeIn 0.25s ease;
+    }
+
+    .slide-panel.is-active {
+      display: block;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-kicker {
+      margin-bottom: 8px;
+      color: var(--color-primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .slide-panel h2 {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--color-primary-light);
+      color: var(--color-text);
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+    }
+
+    .slide-lead {
+      margin-bottom: 22px;
+      color: var(--color-text);
+      font-size: 1.05rem;
+    }
+
+    /* 4色ボタンと黒ボタンの視覚バッジ */
+    .button-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .button-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(51, 65, 85, 0.12);
+    }
+
+    .chip-blue {
+      color: #ffffff;
+      background: #3b82f6;
+    }
+
+    .chip-red {
+      color: #ffffff;
+      background: #ef4444;
+    }
+
+    .chip-yellow {
+      color: #334155;
+      background: #facc15;
+    }
+
+    .chip-green {
+      color: #ffffff;
+      background: #22c55e;
+    }
+
+    .chip-black {
+      color: #ffffff;
+      background: #1e293b;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+    }
+
+    .slide-note-box {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-radius: var(--border-radius-medium);
+      background: var(--color-secondary-light);
+      border: 1px solid var(--color-secondary);
+    }
+
+    .slide-note-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--color-warning);
+    }
+
+    .slide-note-box p {
+      margin-bottom: 0;
+      color: var(--color-text);
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-background);
+      gap: 12px;
+    }
+
+    .slide-controls button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .slide-key-hint {
+      color: var(--color-text-light);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .slide-stage {
+        min-height: 380px;
+        padding: 26px 20px;
+      }
+
+      .slide-toolbar,
+      .slide-controls {
+        padding: 14px 18px;
+      }
+
+      .slide-key-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="site-title">IoT体験学習教材</a>
+      <nav class="header-nav" aria-label="ページ移動">
+        <a href="../index.html">トップへ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="step-progress-bar">
+    <div class="step-progress-inner">
+      <span class="step-badge">STEP 5 / 9</span>
+      <span class="step-title-text">ゲーム説明（ルールと役割分担）</span>
+    </div>
+  </div>
+
+  <main class="learning-main">
+    <section class="page-banner">
+      <p class="section-label">GAME GUIDE</p>
+      <h1>協力型IoTゲームの説明</h1>
+      <p>
+        2人1組で協力してミッションに挑みます。スライドをめくってゲームのルールを確認しましょう。
+      </p>
+    </section>
+
+    <section class="slide-deck" aria-label="ゲーム説明スライド">
+      <div class="slide-toolbar">
+        <span id="slide-counter" class="slide-counter">SLIDE 1 / 7</span>
+        <div id="slide-dots" class="slide-dots" role="tablist" aria-label="スライド選択"></div>
+      </div>
+
+      <div class="slide-stage">
+        <!-- スライド1：ゲームの目的 -->
+        <article class="slide-panel is-active" data-slide="0">
+          <p class="slide-kicker">SLIDE 01 — PURPOSE</p>
+          <h2>ゲームの目的</h2>
+          <p class="slide-lead">
+            2人で協力しながら、ブラインドボックス内部の<strong>照度（明るさ：lx）をミッションの目標範囲へ調整</strong>し、全6問のクリアを目指します。
+          </p>
+          <div class="info-grid-2">
+            <div class="info-box">
+              <strong>声の掛け合いがカギ</strong>
+              <p>
+                画面を見る人とボタンを押す人が役割分担し、今の明るさと目標との差を伝え合いながら調整します。
+              </p>
+            </div>
+            <div class="info-box">
+              <strong>全6問のミッション</strong>
+              <p>
+                指定範囲で維持する問題や、タイミングよく確定ボタンを押す問題など、順番に出題される6問に挑戦します。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- スライド2：ブラインドボックスの説明 -->
+        <article class="slide-panel" data-slide="1">
+          <p class="slide-kicker">SLIDE 02 — BLIND BOX</p>
+          <h2>ブラインドボックスの仕組み</h2>
+          <p class="slide-lead">
+            手元にある黒い箱（ブラインドボックス）の中には、<strong>照度センサ</strong>と<strong>白色LED</strong>が入っています。
+          </p>
+          <div class="info-grid-2">
+            <div class="info-box">
+              <strong>内部は見えない状態になる</strong>
+              <p>
+                フタを閉めると、外から中のLEDの明るさを直接見ることができません。ボックス内部の照度センサだけが明るさを測っています。
+              </p>
+            </div>
+            <div class="info-box">
+              <strong>イージーとハードの違い</strong>
+              <p>
+                <strong>イージー</strong>はフタを開けた状態で練習し、<strong>ハード</strong>はフタを閉めて内部が見えない本番環境で挑戦します。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- スライド3：PC担当とデバイス担当 -->
+        <article class="slide-panel" data-slide="2">
+          <p class="slide-kicker">SLIDE 03 — ROLES</p>
+          <h2>2人の役割分担</h2>
+          <p class="slide-lead">
+            プレイヤーは<strong>「PC担当」</strong>と<strong>「デバイス担当」</strong>に分かれてプレイします。
+          </p>
+          <div class="info-grid-2">
+            <div class="info-box white-box" style="border-color: var(--color-primary-dark);">
+              <strong>PC担当（画面を見る人）</strong>
+              <p>
+                ・Web画面で<strong>現在の照度（lx）</strong>と<strong>照度メーター</strong>を見る<br>
+                ・<strong>現在のミッション</strong>と目標範囲を確認する<br>
+                ・「もっと明るく」「そこで止めて！」など言葉で指示を出す
+              </p>
+            </div>
+            <div class="info-box white-box" style="border-color: var(--color-warning);">
+              <strong>デバイス担当（操作する人）</strong>
+              <p>
+                ・PC担当の声を聞きながら<strong>5つのボタンを操作</strong>する<br>
+                ・PC画面は直接見ず、指示と操作の手応えを頼りに調整する<br>
+                ・どのボタンがどう効くかをPC担当と一緒に探る
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- スライド4：4色ボタンの説明 -->
+        <article class="slide-panel" data-slide="3">
+          <p class="slide-kicker">SLIDE 04 — COLOR BUTTONS</p>
+          <h2>青・赤・黄・緑ボタンのルール</h2>
+          <p class="slide-lead">
+            4色のボタンには、<strong>ゲーム開始時にそれぞれ異なる役割がランダムに割り当てられます</strong>。
+          </p>
+
+          <div class="button-chip-row" aria-label="4色ボタン">
+            <span class="button-chip chip-blue">青ボタン</span>
+            <span class="button-chip chip-red">赤ボタン</span>
+            <span class="button-chip chip-yellow">黄ボタン</span>
+            <span class="button-chip chip-green">緑ボタン</span>
+          </div>
+
+          <div class="slide-note-box">
+            <strong>重要：役割は画面に表示されません！</strong>
+            <p>
+              どの色のボタンがどんな働きをするかは、スタート時には分かりません。
+              1つずつ押してみて、<strong>Web画面の照度がどう変化したか（操作結果）から2人で推測</strong>してください。
+            </p>
+          </div>
+        </article>
+
+        <!-- スライド5：黒ボタンの説明 -->
+        <article class="slide-panel" data-slide="4">
+          <p class="slide-kicker">SLIDE 05 — BLACK BUTTON</p>
+          <h2>黒ボタンのルール</h2>
+          <p class="slide-lead">
+            4色ボタンとは異なり、<strong>黒ボタンの役割は毎回固定</strong>です。
+          </p>
+
+          <div class="button-chip-row">
+            <span class="button-chip chip-black">黒ボタン（確定用）</span>
+          </div>
+
+          <div class="info-grid-2">
+            <div class="info-box">
+              <strong>役割は固定</strong>
+              <p>
+                黒ボタンはLEDの明るさを変えるボタンではなく、<strong>「目標達成を確定するボタン」</strong>として決まっています。
+              </p>
+            </div>
+            <div class="info-box">
+              <strong>画面に指示が出た時に使用</strong>
+              <p>
+                ミッション文に「黒ボタンを1回押そう」「黒ボタンを3回押そう」と指示が出ているとき、目標範囲の中で使用します。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- スライド6：自動消灯ミッションについて -->
+        <article class="slide-panel" data-slide="5">
+          <p class="slide-kicker">SLIDE 06 — AUTO CONTROL</p>
+          <h2>自動制御ミッションについて</h2>
+          <p class="slide-lead">
+            全6問のミッションの中には、ボタンで確定するのではなく<strong>システムが自動でLEDを消灯する問題</strong>も含まれています。
+          </p>
+          <div class="callout-box">
+            <strong>目標範囲に入ると自動で変化！</strong>
+            <p>
+              指定された照度範囲に到達すると、プログラムがセンサ値を判定して<strong>自動で白色LEDを消灯</strong>します。
+              数値が急に変化する様子も観察しながら進めてみましょう。
+            </p>
+          </div>
+        </article>
+
+        <!-- スライド7：ゲームの流れ -->
+        <article class="slide-panel" data-slide="6">
+          <p class="slide-kicker">SLIDE 07 — GAME FLOW</p>
+          <h2>ゲームの流れと担当交代</h2>
+          <p class="slide-lead">
+            1回目のプレイが終わったら、<strong>PC担当とデバイス担当を交代</strong>してもう一度挑戦します。
+          </p>
+
+          <div class="flow-chain" aria-label="ゲーム進行の流れ">
+            <div class="flow-node highlight-node">
+              <span>STEP 1</span>
+              <strong>難易度選択</strong>
+              <small>まずはイージー</small>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <div class="flow-node">
+              <span>STEP 2</span>
+              <strong>ゲーム開始</strong>
+              <small>4色ボタンの役割探索</small>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <div class="flow-node">
+              <span>STEP 3</span>
+              <strong>ミッション達成</strong>
+              <small>全6問クリア！</small>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <div class="flow-node beige-node">
+              <span>STEP 4</span>
+              <strong>担当交代</strong>
+              <small>PC役 ⇔ デバイス役</small>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+
+            <div class="flow-node highlight-node">
+              <span>STEP 5</span>
+              <strong>もう一度ゲーム</strong>
+              <small>次はハードに挑戦！</small>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="slide-controls">
+        <button id="prev-slide-btn" class="secondary-button" type="button">
+          ← 前のスライド
+        </button>
+
+        <span class="slide-key-hint">キーボードの ← / → キーでも操作できます</span>
+
+        <button id="next-slide-btn" class="primary-button" type="button">
+          次のスライド →
+        </button>
+      </div>
+    </section>
+
+    <div class="page-nav-actions">
+      <a href="./quiz-before.html" class="secondary-button">← 前のページへ</a>
+      <a id="go-game-btn" href="./game.html" class="primary-button">次へ：協力型IoTゲーム →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>IoT体験学習教材</p>
+    <small>Web教材と実物デバイスで学ぶIoTの仕組み</small>
+  </footer>
+
+  <script src="../js/slide-guide.js"></script>
+</body>
+</html>
