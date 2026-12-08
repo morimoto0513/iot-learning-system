@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentIndex = 0;
 
-  // インジケーター（ドット）を生成
   const dots = slides.map((_, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -52,11 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (nextBtn) {
-      if (currentIndex === slides.length - 1) {
-        nextBtn.textContent = "ゲーム画面へ進む →";
-      } else {
-        nextBtn.textContent = "次のスライド →";
-      }
+      nextBtn.disabled = currentIndex === slides.length - 1;
     }
   }
 
@@ -68,25 +63,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
-      if (currentIndex < slides.length - 1) {
-        showSlide(currentIndex + 1);
-      } else {
-        window.location.href = "./game.html";
-      }
+      showSlide(currentIndex + 1);
     });
   }
 
-  // キーボードの左右矢印キー対応
   document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
       showSlide(currentIndex - 1);
     } else if (event.key === "ArrowRight") {
-      if (currentIndex < slides.length - 1) {
-        showSlide(currentIndex + 1);
-      }
+      showSlide(currentIndex + 1);
     }
   });
 
-  // 初期表示
   showSlide(0);
 });
