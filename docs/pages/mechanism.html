@@ -20,177 +20,171 @@
   <div class="step-progress-bar">
     <div class="step-progress-inner">
       <span class="step-badge">STEP 3 / 9</span>
-      <span class="step-title-text">IoTを構成する要素</span>
+      <span class="step-title-text">基礎学習②：IoTを構成する要素</span>
     </div>
   </div>
 
   <main class="learning-main">
     <section class="page-banner">
-      <p class="section-label">COMPONENTS OF IoT</p>
+      <p class="section-label">BASIC KNOWLEDGE 02</p>
       <h1>IoTを構成する要素</h1>
       <p>
-        IoTシステムが動くときの情報の流れと、この教材で使う実物デバイス・Web画面との対応を確認します。
+        IoTシステムの中で情報がどのように循環するのか、そしてセンサやデータ可視化が果たす役割を学びます。
       </p>
     </section>
 
-    <article class="learning-card">
-      <h2><span class="heading-badge">01</span>IoTにおける情報の循環</h2>
-      <p>
-        IoTは単にデータを集めるだけでなく、<strong>「現実の情報を取得 → 通信で送信 → 可視化して判断 → 機器を操作して現実へ反映」</strong>というサイクルで動いています。
-      </p>
-
-      <div class="flow-chain" aria-label="IoTシステムの情報の流れ">
-        <div class="flow-node beige-node">
-          <span>STEP 1</span>
-          <strong>現実世界</strong>
-          <small>光や温度などの環境</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node highlight-node">
-          <span>STEP 2</span>
-          <strong>センサ</strong>
-          <small>状態を数値化</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node">
-          <span>STEP 3</span>
-          <strong>Raspberry Pi</strong>
-          <small>データの処理・制御</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node">
-          <span>STEP 4</span>
-          <strong>ネットワーク</strong>
-          <small>Wi-Fi・インターネット</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node highlight-node">
-          <span>STEP 5</span>
-          <strong>Webで可視化</strong>
-          <small>画面に分かりやすく表示</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node">
-          <span>STEP 6</span>
-          <strong>人が判断</strong>
-          <small>次の行動を決める</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node">
-          <span>STEP 7</span>
-          <strong>機器を操作</strong>
-          <small>ボタンやプログラムで制御</small>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">→</span>
-
-        <div class="flow-node beige-node">
-          <span>STEP 8</span>
-          <strong>現実世界が変化</strong>
-          <small>LEDの明るさが変わる</small>
-        </div>
+    <!-- 01 IoTにおける情報の循環と教材との対応（縦直線タイムライン＋右側対応） -->
+    <section class="content-section">
+      <div class="section-heading-row">
+        <span class="heading-circle">01</span>
+        <h2>IoTにおける情報の循環と教材との対応</h2>
       </div>
-    </article>
-
-    <article class="learning-card blue-card">
-      <h2><span class="heading-badge">02</span>今回の教材との対応</h2>
       <p>
-        これから体験する協力型IoTゲームでは、上記の流れがそれぞれ次の部品・画面に対応しています。
+        IoTシステムは、現実世界の情報をデータに変えてネットワークで送り、人が判断したり機器を制御したりする<strong>8つの流れ</strong>が循環して動いています。左側に一般的なIoTの流れ、右側にこの教材での対応を示します。
       </p>
 
-      <div class="mapping-list">
-        <div class="mapping-row">
-          <div class="mapping-role">現実世界（物理環境）</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
-            <strong>筐体（ボックス）内部の明るさ</strong>
-            <p>フタを閉めると外から中が見えない空間の光の強さです。</p>
+      <div class="timeline-header-bar">
+        <div>一般的なIoTの情報の循環</div>
+        <div>今回の体験教材での対応</div>
+      </div>
+
+      <div class="vertical-timeline">
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">01</span>
+            <div class="timeline-left-body">
+              <strong>入力・操作（人が働きかける）</strong>
+              <p>スイッチやボタンなどを通してシステムへ操作信号を入力します。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
+            <strong>デバイス担当によるボタン操作</strong>
+            <p>筐体上の4色ボタンや黒ボタンを押して操作を入力します。</p>
           </div>
         </div>
 
-        <div class="mapping-row">
-          <div class="mapping-role">センサ</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">02</span>
+            <div class="timeline-left-body">
+              <strong>アクチュエータ動作（機器が動く）</strong>
+              <p>受け取った信号に応じて、LED・モーター・ヒーターなどの部品が動作します。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
+            <strong>白色LEDの点灯・光度変化</strong>
+            <p>押されたボタンに応じて、箱の中の白色LEDの明るさが変化します。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">03</span>
+            <div class="timeline-left-body">
+              <strong>物理環境の変化（現実が変わる）</strong>
+              <p>機器の動作によって、周囲の温度・明るさ・音などの物理的な状態が変わります。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
+            <strong>ブラインドボックス内の照度変化</strong>
+            <p>白色LEDの光量が変わることで、箱内部の明るさ（照度）が変化します。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">04</span>
+            <div class="timeline-left-body">
+              <strong>センシング（情報取得）</strong>
+              <p>センサが物理環境の変化を読み取り、数値データへ変換します。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
             <strong>照度センサ（VEML7700）</strong>
-            <p>ボックス内部の明るさを測り、デジタルデータとして読み取ります。</p>
+            <p>箱の中の明るさをルクス（lx）という数値でリアルタイムに測定します。</p>
           </div>
         </div>
 
-        <div class="mapping-row">
-          <div class="mapping-role">コンピュータ（処理）</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">05</span>
+            <div class="timeline-left-body">
+              <strong>データ処理（マイコン・コンピュータ）</strong>
+              <p>センサから受け取った数値を整理し、条件判定や送信準備を行います。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
             <strong>Raspberry Pi（ラズベリーパイ）</strong>
-            <p>センサの値を読み取って通信で送ったり、ボタン入力に応じてLEDの明るさを制御したりする小型コンピュータです。</p>
+            <p>センサ値の読み取りや、目標範囲に入っているかの判定処理を行います。</p>
           </div>
         </div>
 
-        <div class="mapping-row">
-          <div class="mapping-role">ネットワーク</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
-            <strong>ネットワーク（Wi-Fi・インターネット通信）</strong>
-            <p>Raspberry PiとPCのWebブラウザの間で、照度データやゲームの開始合図をリアルタイムにやり取りします。</p>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">06</span>
+            <div class="timeline-left-body">
+              <strong>ネットワーク通信（データ送信）</strong>
+              <p>Wi-Fiやインターネットなどの通信経路を使ってデータを遠くへ届けます。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
+            <strong>MQTTによるリアルタイム通信</strong>
+            <p>測定した照度やミッション進行状況をネットワーク経由でPCへ送信します。</p>
           </div>
         </div>
 
-        <div class="mapping-row">
-          <div class="mapping-role">可視化・人の判断</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
-            <strong>PCのWeb画面（照度数値・照度メーター・ミッション表示）</strong>
-            <p>送られてきた照度データを画面に表示し、PC担当が目標との差を判断します。</p>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">07</span>
+            <div class="timeline-left-body">
+              <strong>データ可視化（画面表示）</strong>
+              <p>届いたデータを数値・メーター・グラフとして画面に分かりやすく表示します。</p>
+            </div>
+          </div>
+          <div class="timeline-right">
+            <strong>PCのWebゲーム画面</strong>
+            <p>現在の照度（lx）と照度メーターをリアルタイムに更新して表示します。</p>
           </div>
         </div>
 
-        <div class="mapping-row">
-          <div class="mapping-role">入力・機器の操作</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
-            <strong>物理ボタン（青・赤・黄・緑・黒の5つのボタン）</strong>
-            <p>デバイス担当がボタンを押すことで、Raspberry Piへ操作の命令を送ります。</p>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <span class="timeline-node-circle">08</span>
+            <div class="timeline-left-body">
+              <strong>意思決定・次の行動</strong>
+              <p>可視化された情報をもとに人が判断し、次の操作や指示につなげます。</p>
+            </div>
           </div>
-        </div>
-
-        <div class="mapping-row">
-          <div class="mapping-role">出力・現実の変化</div>
-          <span aria-hidden="true">→</span>
-          <div class="mapping-device">
-            <strong>内部LED（白色LED）と外部LED（赤色・緑色LED）</strong>
-            <p>ボタン操作によって内部の白色LEDの明るさが変わり、ボックス内の現実の照度が変化します（外部の赤・緑LEDはゲーム状態を示します）。</p>
+          <div class="timeline-right">
+            <strong>PC担当の判断と声掛け</strong>
+            <p>画面のメーターを見て「もっと明るく」などとデバイス担当へ指示を出します。</p>
           </div>
         </div>
       </div>
-    </article>
+    </section>
 
-    <article class="learning-card">
-      <h2><span class="heading-badge">03</span>センサとデータ可視化の役割</h2>
+    <!-- 02 センサとデータ可視化の役割（一般的なIoT教材としての解説） -->
+    <section class="content-section section-tint-blue">
+      <div class="section-heading-row">
+        <span class="heading-circle">02</span>
+        <h2>センサとデータ可視化の役割</h2>
+      </div>
       <p>
-        今回の教材で使う<strong>照度センサ</strong>は、光の明るさを <strong>lx（ルクス）</strong> という単位の数値で取得します。
+        IoTシステムが現実世界とデジタルの世界をつなぐためには、<strong>「センサ」</strong>と<strong>「データ可視化」</strong>の2つが欠かせない役割を担っています。
       </p>
 
-      <div class="info-grid-2">
-        <div class="info-box">
-          <strong>直接見えない場所の状態がわかる</strong>
-          <p>
-            ボックスのフタを閉めると人間の目では中の明るさが見えなくなりますが、センサの値をネットワークで送ることで離れたPC画面から正確に把握できます。
-          </p>
-        </div>
+      <h3 class="sub-heading">センサの役割：目に見えない現象を数値データに変える</h3>
+      <p>
+        コンピュータは、そのままでは「部屋がどれくらい明るいか」「空気がどれくらい乾燥しているか」といった現実世界の感覚を理解できません。
+        センサは、温度・明るさ・湿度・傾き・距離などの物理的な変化を電気信号としてとらえ、コンピュータが扱える<strong>「数値データ」に変換する入り口</strong>の役割を果たします。
+      </p>
 
-        <div class="info-box">
-          <strong>数値やメーターで変化を比較できる</strong>
-          <p>
-            「なんとなく明るい」ではなく数値やメーターで可視化することで、ボタンを押す前と後の変化を比較し、目標値へ正確に調整できるようになります。
-          </p>
-        </div>
-      </div>
-    </article>
+      <h3 class="sub-heading">データ可視化の役割：離れた場所の状態を直感的に判断できるようにする</h3>
+      <p>
+        センサが集めた数値データも、数字がただ並んでいるだけでは人間にとって状況を判断しにくいことがあります。
+        メーター・グラフ・色分けなどを使って画面上に分かりやすく整理（可視化）することで、<strong>現場に直接いなくても変化の傾向や目標との差をひと目で把握し、正確な判断を下す</strong>ことができます。
+      </p>
+    </section>
 
     <div class="page-nav-actions">
       <a href="./basics.html" class="secondary-button">← 前のページへ</a>
