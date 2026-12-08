@@ -27,7 +27,7 @@
   </div>
 
   <main class="game-main">
-    <!-- 上部ステータスバー（通信状態・モード・経過時間・ヒント・全LED消灯） -->
+    <!-- 上部ステータスバー（通信状態・モード・経過時間） -->
     <section class="game-status-bar" aria-label="通信とゲーム状態">
       <div class="status-item">
         <span class="status-label">通信状態</span>
@@ -45,44 +45,6 @@
         <span class="status-label">経過時間</span>
         <strong id="elapsed-time-text" class="status-value time-mono">0.0 秒</strong>
       </div>
-
-      <div class="status-actions">
-        <button id="toggle-hint-btn" class="hint-button" type="button" aria-expanded="false">
-          💡 ヒントを見る
-        </button>
-        <button id="led-off-btn" class="led-off-button" type="button">
-          ⏻ LED全消灯（オフ）
-        </button>
-      </div>
-    </section>
-
-    <!-- ハードモード専用：蓋カバー案内バナー -->
-    <section id="hard-cover-banner" class="hard-cover-banner" role="alert" hidden>
-      <div class="hard-cover-icon">★</div>
-      <div class="hard-cover-text">
-        <strong>ハードモードの準備：星のマークがついた蓋でセンサ部分を覆ってください</strong>
-        <p>外からの光を遮り、内部LEDの明るさ変化だけを頼りに協力してクリアを目指しましょう！</p>
-      </div>
-    </section>
-
-    <!-- ヒント表示パネル -->
-    <section id="hint-panel" class="hint-panel" aria-label="ボタン効果のヒント" hidden>
-      <div class="hint-panel-header">
-        <strong>💡 協力プレイのヒント（ボタン効果の候補）</strong>
-        <button id="close-hint-btn" class="hint-close-btn" type="button">閉じる ✕</button>
-      </div>
-      <p id="hint-mode-lead" class="hint-mode-lead">
-        青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに割り当てられています（※黒ボタンは常に「目標達成の確定」です）。
-      </p>
-      <ul id="hint-roles-list" class="hint-roles-list">
-        <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
-        <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
-        <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える</li>
-        <li><strong>LED全消灯：</strong>明るさを一気に 0%（消灯）にする</li>
-      </ul>
-      <p id="hint-tip-text" class="hint-tip-text">
-        コツ：まずは1回ずつボタンを押し、照度（lx）がどう変化したかを声に出して共有しましょう！
-      </p>
     </section>
 
     <!-- 難易度選択エリア -->
@@ -119,14 +81,72 @@
       </div>
     </section>
 
+    <!-- ハードモード専用：蓋カバー案内バナー -->
+    <section id="hard-cover-banner" class="hard-cover-banner" role="alert" hidden>
+      <div class="hard-cover-icon">★</div>
+      <div class="hard-cover-text">
+        <strong>ハードモードの準備：星のマークがついた蓋でセンサ部分を覆ってください</strong>
+        <p>外からの光を遮り、内部LEDの明るさ変化だけを頼りに協力してクリアを目指しましょう！</p>
+      </div>
+    </section>
+
+    <!-- ヒント1・ヒント2・LED全消灯バー（難易度選択より下に配置） -->
+    <section class="game-controls-bar" aria-label="ヒントとLED消灯操作">
+      <div class="hint-buttons-group">
+        <button id="toggle-hint1-btn" class="hint-button" type="button" aria-expanded="false">
+          💡 ヒント1：ボタンの内容を見る
+        </button>
+        <button id="toggle-hint2-btn" class="hint-button hint2-btn" type="button" aria-expanded="false">
+          🔍 ヒント2：今押したボタンの効果
+        </button>
+      </div>
+
+      <button id="led-off-btn" class="led-off-button" type="button">
+        ⏻ LED全消灯（オフ）
+      </button>
+    </section>
+
+    <!-- ヒント1パネル：ボタン内容の候補 -->
+    <section id="hint1-panel" class="hint-panel" aria-label="ヒント1 ボタンの内容" hidden>
+      <div class="hint-panel-header">
+        <strong>💡 ヒント1：青・赤・黄・緑ボタンに入っている効果の候補</strong>
+        <button id="close-hint1-btn" class="hint-close-btn" type="button">閉じる ✕</button>
+      </div>
+      <p id="hint1-mode-lead" class="hint-mode-lead">
+        青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに割り当てられています（※黒ボタンは常に「目標達成の確定」です）。
+      </p>
+      <ul id="hint1-roles-list" class="hint-roles-list">
+        <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
+        <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
+        <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える</li>
+        <li><strong>LED全消灯：</strong>明るさを一気に 0%（消灯）にする</li>
+      </ul>
+      <p id="hint1-tip-text" class="hint-tip-text">
+        コツ：まずは1回ずつボタンを押し、照度（lx）がどう変化したかを声に出して共有しましょう！
+      </p>
+    </section>
+
+    <!-- ヒント2パネル：今押したボタンの効果 -->
+    <section id="hint2-panel" class="hint-panel hint2-panel" aria-label="ヒント2 今押したボタンの効果" hidden>
+      <div class="hint-panel-header">
+        <strong>🔍 ヒント2：今押したボタンの効果</strong>
+        <button id="close-hint2-btn" class="hint-close-btn" type="button">閉じる ✕</button>
+      </div>
+      <div class="last-pressed-box">
+        <div class="last-pressed-row">
+          <span class="last-pressed-label">直前に押したボタン</span>
+          <strong id="hint2-button-name" class="last-pressed-value">まだボタンが押されていません</strong>
+        </div>
+        <div class="last-pressed-row">
+          <span class="last-pressed-label">発動した効果</span>
+          <strong id="hint2-effect-text" class="last-pressed-effect">---</strong>
+        </div>
+      </div>
+    </section>
+
     <!-- プレイ中メインダッシュボード -->
     <section id="game-play-section" class="game-dashboard" aria-label="ゲームプレイ画面">
       <div class="mission-board">
-        <div class="mission-adjacent prev-mission">
-          <span class="adj-label">前のミッション</span>
-          <span id="prev-mission-title" class="adj-title">なし（最初の問題です）</span>
-        </div>
-
         <div class="mission-current">
           <div class="mission-current-header">
             <span id="mission-step-badge" class="mission-number-badge">MISSION 1 / 6</span>
@@ -151,11 +171,6 @@
               <div id="mission-progress-fill" class="progress-fill" style="width: 0%;"></div>
             </div>
           </div>
-        </div>
-
-        <div class="mission-adjacent next-mission">
-          <span class="adj-label">次のミッション</span>
-          <span id="next-mission-title" class="adj-title">第2問：高照度＋黒ボタン確定</span>
         </div>
       </div>
 
