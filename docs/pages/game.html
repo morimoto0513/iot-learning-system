@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>協力型IoTゲーム | IoT体験学習教材</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/learning.css">
-  <link rel="stylesheet" href="../css/game.css">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/learning.css?v=3">
+  <link rel="stylesheet" href="../css/game.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -90,27 +90,24 @@
       </div>
     </section>
 
-    <!-- ヒント1・ヒント2・LED全消灯バー（難易度選択より下に配置） -->
+    <!-- ヒント1・ヒント2・LED全消灯（横並び1行・記号なし） -->
     <section class="game-controls-bar" aria-label="ヒントとLED消灯操作">
-      <div class="hint-buttons-group">
-        <button id="toggle-hint1-btn" class="hint-button" type="button" aria-expanded="false">
-          💡 ヒント1：ボタンの内容を見る
-        </button>
-        <button id="toggle-hint2-btn" class="hint-button hint2-btn" type="button" aria-expanded="false">
-          🔍 ヒント2：今押したボタンの効果
-        </button>
-      </div>
-
+      <button id="toggle-hint1-btn" class="hint-button" type="button" aria-expanded="false">
+        ヒント1：ボタンの内容を見る
+      </button>
+      <button id="toggle-hint2-btn" class="hint-button hint2-btn" type="button" aria-expanded="false">
+        ヒント2：今押したボタンの効果
+      </button>
       <button id="led-off-btn" class="led-off-button" type="button">
-        ⏻ LED全消灯（オフ）
+        LED全消灯
       </button>
     </section>
 
     <!-- ヒント1パネル：ボタン内容の候補 -->
     <section id="hint1-panel" class="hint-panel" aria-label="ヒント1 ボタンの内容" hidden>
       <div class="hint-panel-header">
-        <strong>💡 ヒント1：青・赤・黄・緑ボタンに入っている効果の候補</strong>
-        <button id="close-hint1-btn" class="hint-close-btn" type="button">閉じる ✕</button>
+        <strong>ヒント1：青・赤・黄・緑ボタンに入っている効果の候補</strong>
+        <button id="close-hint1-btn" class="hint-close-btn" type="button">閉じる</button>
       </div>
       <p id="hint1-mode-lead" class="hint-mode-lead">
         青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに割り当てられています（※黒ボタンは常に「目標達成の確定」です）。
@@ -129,8 +126,8 @@
     <!-- ヒント2パネル：今押したボタンの効果 -->
     <section id="hint2-panel" class="hint-panel hint2-panel" aria-label="ヒント2 今押したボタンの効果" hidden>
       <div class="hint-panel-header">
-        <strong>🔍 ヒント2：今押したボタンの効果</strong>
-        <button id="close-hint2-btn" class="hint-close-btn" type="button">閉じる ✕</button>
+        <strong>ヒント2：今押したボタンの効果</strong>
+        <button id="close-hint2-btn" class="hint-close-btn" type="button">閉じる</button>
       </div>
       <div class="last-pressed-box">
         <div class="last-pressed-row">
@@ -151,7 +148,7 @@
           <div class="mission-current-header">
             <span id="mission-step-badge" class="mission-number-badge">MISSION 1 / 6</span>
             <span id="mission-type-badge" class="mission-type-badge">維持ミッション</span>
-            <span id="mission-timer-badge" class="mission-timer-badge" hidden>⏱ 残り 30.0 秒</span>
+            <span id="mission-timer-badge" class="mission-timer-badge" hidden>残り 30.0 秒</span>
           </div>
           <h2 id="current-mission-title" class="current-mission-title">
             難易度を選択するとミッションが表示されます
@@ -273,7 +270,7 @@
   </footer>
 
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/game.js"></script>
+  <script src="../js/config.js?v=3"></script>
+  <script src="../js/game.js?v=3"></script>
 </body>
 </html>
