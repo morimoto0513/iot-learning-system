@@ -3,7 +3,6 @@
    ※ style.css の CSS変数（:root）を継承します
    ========================================== */
 
-/* 学習進行ステップバー */
 .step-progress-bar {
   border-bottom: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -35,31 +34,25 @@
   font-weight: 600;
 }
 
-/* メインコンテンツ領域 */
 .learning-main {
   width: min(calc(100% - 40px), 940px);
   margin: 0 auto;
   padding: 44px 0 84px;
 }
 
-/* ページ上部タイトルバナー */
+/* ページ上部タイトルバナー（白を広く挟み、両端のみ淡く着色） */
 .page-banner {
   margin-bottom: 32px;
   padding: 40px 36px;
   border: 1px solid rgba(82, 124, 150, 0.16);
   border-radius: var(--border-radius-large);
-  background:
-    radial-gradient(
-      circle at 90% 20%,
-      rgba(227, 210, 192, 0.78) 0,
-      rgba(227, 210, 192, 0) 35%
-    ),
-    linear-gradient(
-      135deg,
-      var(--color-primary-light),
-      #eef5f8 60%,
-      var(--color-secondary-light)
-    );
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    #ffffff 22%,
+    #ffffff 78%,
+    var(--color-secondary-light) 100%
+  );
   box-shadow: var(--shadow-card);
 }
 
@@ -81,7 +74,6 @@
   font-size: 1.02rem;
 }
 
-/* 学習コンテンツカード */
 .learning-card {
   margin-bottom: 26px;
   padding: 34px 36px;
@@ -96,7 +88,7 @@
 }
 
 .learning-card.blue-card {
-  background: linear-gradient(135deg, #f4f9fc, var(--color-surface));
+  background: linear-gradient(135deg, #eef6fb 0%, #ffffff 28%, #ffffff 100%);
 }
 
 .learning-card h2 {
@@ -132,7 +124,6 @@
   margin-bottom: 0;
 }
 
-/* 2〜3列の要素グリッド */
 .info-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -171,7 +162,6 @@
   font-size: 0.95rem;
 }
 
-/* IoTの流れ・循環図 */
 .flow-chain {
   display: flex;
   flex-wrap: wrap;
@@ -228,7 +218,6 @@
   font-weight: 800;
 }
 
-/* 教材と実機の対応リスト */
 .mapping-list {
   display: grid;
   gap: 14px;
@@ -263,7 +252,6 @@
   font-size: 0.92rem;
 }
 
-/* 通信方式の比較テーブル */
 .table-wrapper {
   overflow-x: auto;
   margin-top: 18px;
@@ -296,7 +284,6 @@
   background: #eef5f8;
 }
 
-/* ポイントまとめボックス */
 .callout-box {
   margin-top: 20px;
   padding: 20px 24px;
@@ -316,7 +303,6 @@
   color: var(--color-text);
 }
 
-/* 仮ページ（アンケート・クイズ構成ベース）用ボックス */
 .placeholder-card {
   padding: 48px 32px;
   border: 2px dashed var(--color-primary);
@@ -352,7 +338,6 @@
   margin-bottom: 24px;
 }
 
-/* ページ下部の前後ナビゲーション */
 .page-nav-actions {
   display: flex;
   flex-wrap: wrap;
@@ -393,7 +378,6 @@
   text-decoration: none;
 }
 
-/* レスポンシブ対応 */
 @media (max-width: 768px) {
   .learning-main {
     padding: 28px 0 64px;
