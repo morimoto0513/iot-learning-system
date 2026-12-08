@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     mqttClient.on("connect", () => {
-      setConnectionState("connected", "接続完了（Raspberry Pi待機）");
+      setConnectionState("connected", "ブローカー接続済（ラズパイ待機中）");
       mqttClient.subscribe(IOT_APP_CONFIG.mqtt.topicSensor);
     });
 
@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mqttClient.on("message", (_topic, payloadBuffer) => {
       try {
         const data = JSON.parse(payloadBuffer.toString("utf-8"));
+        setConnectionState("connected", "接続完了（ラズパイ通信中）");
         renderGameState(data);
       } catch (err) {
         console.error("JSON解析エラー:", err);
@@ -315,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (typeof mission.remaining_sec === "number") {
       missionTimerBadge.hidden = false;
-      missionTimerBadge.textContent = `⏱ 残り ${mission.remaining_sec.toFixed(1)} 秒`;
+      missionTimerBadge.textContent = `残り ${mission.remaining_sec.toFixed(1)} 秒`;
     } else {
       missionTimerBadge.hidden = true;
     }
@@ -346,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (isInRange(lux, activeMin, activeMax)) {
       rangeJudgeBadge.className = "range-judge is-in-range";
-      rangeJudgeBadge.textContent = "✓ 目標範囲内！";
+      rangeJudgeBadge.textContent = "目標範囲内！";
     } else {
       rangeJudgeBadge.className = "range-judge is-out-range";
       rangeJudgeBadge.textContent = "目標範囲へ調整しよう";
