@@ -27,7 +27,7 @@
   </div>
 
   <main class="game-main">
-    <!-- 上部ステータスバー（通信状態・モード・経過時間） -->
+    <!-- 上部ステータスバー（通信状態・モード・経過時間・ヒント・全LED消灯） -->
     <section class="game-status-bar" aria-label="通信とゲーム状態">
       <div class="status-item">
         <span class="status-label">通信状態</span>
@@ -47,10 +47,42 @@
       </div>
 
       <div class="status-actions">
-        <button id="reset-game-btn" class="reset-button" type="button">
-          待機状態に戻す
+        <button id="toggle-hint-btn" class="hint-button" type="button" aria-expanded="false">
+          💡 ヒントを見る
+        </button>
+        <button id="led-off-btn" class="led-off-button" type="button">
+          ⏻ LED全消灯（オフ）
         </button>
       </div>
+    </section>
+
+    <!-- ハードモード専用：蓋カバー案内バナー -->
+    <section id="hard-cover-banner" class="hard-cover-banner" role="alert" hidden>
+      <div class="hard-cover-icon">★</div>
+      <div class="hard-cover-text">
+        <strong>ハードモードの準備：星のマークがついた蓋でセンサ部分を覆ってください</strong>
+        <p>外からの光を遮り、内部LEDの明るさ変化だけを頼りに協力してクリアを目指しましょう！</p>
+      </div>
+    </section>
+
+    <!-- ヒント表示パネル -->
+    <section id="hint-panel" class="hint-panel" aria-label="ボタン効果のヒント" hidden>
+      <div class="hint-panel-header">
+        <strong>💡 協力プレイのヒント（ボタン効果の候補）</strong>
+        <button id="close-hint-btn" class="hint-close-btn" type="button">閉じる ✕</button>
+      </div>
+      <p id="hint-mode-lead" class="hint-mode-lead">
+        青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに割り当てられています（※黒ボタンは常に「目標達成の確定」です）。
+      </p>
+      <ul id="hint-roles-list" class="hint-roles-list">
+        <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
+        <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
+        <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える</li>
+        <li><strong>LED全消灯：</strong>明るさを一気に 0%（消灯）にする</li>
+      </ul>
+      <p id="hint-tip-text" class="hint-tip-text">
+        コツ：まずは1回ずつボタンを押し、照度（lx）がどう変化したかを声に出して共有しましょう！
+      </p>
     </section>
 
     <!-- 難易度選択エリア -->
@@ -78,7 +110,7 @@
           <span class="mode-tag hard-tag">2回目・担当交代後に挑戦</span>
           <h2>ハード（HARD）</h2>
           <p>
-            特殊な役割（実行・向き反転・幅切替・明るさ反転）を含む構成です。ブラインドボックスのフタを閉めて挑戦します。
+            特殊な役割（実行・向き反転・幅切替・明るさ反転）を含む構成です。<strong>★ 星のマークがついた蓋でセンサ部分を覆って</strong>挑戦します。
           </p>
           <button id="start-hard-btn" class="primary-button hard-btn" type="button">
             ハードで開始
@@ -89,7 +121,6 @@
 
     <!-- プレイ中メインダッシュボード -->
     <section id="game-play-section" class="game-dashboard" aria-label="ゲームプレイ画面">
-      <!-- ミッション表示エリア（前後のミッションは小さく薄く、現在は大きく濃く） -->
       <div class="mission-board">
         <div class="mission-adjacent prev-mission">
           <span class="adj-label">前のミッション</span>
@@ -100,6 +131,7 @@
           <div class="mission-current-header">
             <span id="mission-step-badge" class="mission-number-badge">MISSION 1 / 6</span>
             <span id="mission-type-badge" class="mission-type-badge">維持ミッション</span>
+            <span id="mission-timer-badge" class="mission-timer-badge" hidden>⏱ 残り 30.0 秒</span>
           </div>
           <h2 id="current-mission-title" class="current-mission-title">
             難易度を選択するとミッションが表示されます
@@ -108,7 +140,8 @@
             上の「イージーで開始」または「ハードで開始」を押してください。
           </p>
 
-          <!-- ミッション進捗（維持時間 / 黒ボタン回数 / 3段階ステップ） -->
+          <div id="composite-steps-box" class="composite-steps-box" hidden></div>
+
           <div class="mission-progress-box">
             <div class="mission-progress-header">
               <span id="progress-label-text">達成条件の進捗</span>
@@ -122,11 +155,11 @@
 
         <div class="mission-adjacent next-mission">
           <span class="adj-label">次のミッション</span>
-          <span id="next-mission-title" class="adj-title">第2問：黒ボタンで確定しよう</span>
+          <span id="next-mission-title" class="adj-title">第2問：高照度＋黒ボタン確定</span>
         </div>
       </div>
 
-      <!-- 照度数値・目標範囲・照度メーター -->
+      <!-- 照度数値・目標範囲カード -->
       <div class="sensor-grid">
         <div class="lux-readout-card">
           <span class="card-sub-label">現在の照度（センサ取得値）</span>
@@ -140,7 +173,7 @@
         </div>
 
         <div class="target-range-card">
-          <span class="card-sub-label">現在の目標範囲</span>
+          <span id="target-range-label" class="card-sub-label">現在の目標範囲</span>
           <div id="target-range-value" class="target-range-text">
             --- 〜 --- lx
           </div>
@@ -155,7 +188,7 @@
         <div class="meter-header">
           <strong>照度メーター</strong>
           <span class="meter-legend">
-            <span class="legend-target">■ 目標範囲</span>
+            <span class="legend-target">■ 現在の目標範囲</span>
             <span class="legend-current">● 現在照度</span>
           </span>
         </div>
@@ -167,37 +200,15 @@
               <span id="meter-marker-tooltip" class="marker-tooltip">0 lx</span>
             </div>
           </div>
-          <div class="meter-scale">
+          <div id="meter-scale" class="meter-scale">
             <span>0 lx</span>
-            <span>150 lx</span>
             <span>300 lx</span>
-            <span>450 lx</span>
             <span>600 lx</span>
+            <span>900 lx</span>
+            <span>1200 lx</span>
           </div>
         </div>
       </div>
-
-      <!-- 実機未接続時でも画面確認できる簡易シミュレーター（折りたたみ） -->
-      <details class="mock-panel">
-        <summary>実機なし動作確認ツール（開発・デモテスト用）</summary>
-        <div class="mock-body">
-          <p>
-            Raspberry Pi が未接続の状態でも、ブラウザ単体でゲーム画面の挙動をテストできます。
-          </p>
-          <div class="mock-controls">
-            <button id="mock-enable-btn" class="secondary-button" type="button">
-              シミュレーションモードON
-            </button>
-            <label class="mock-slider-label">
-              模擬照度：<strong id="mock-lux-label">100</strong> lx
-              <input id="mock-lux-slider" type="range" min="0" max="600" step="5" value="100" disabled>
-            </label>
-            <button id="mock-black-btn" class="secondary-button" type="button" disabled>
-              黒ボタンを押す（模擬）
-            </button>
-          </div>
-        </div>
-      </details>
     </section>
 
     <div class="page-nav-actions">
@@ -206,7 +217,7 @@
     </div>
   </main>
 
-  <!-- 結果モーダル（CLEAR / TIME UP） -->
+  <!-- 結果モーダル（CLEAR） -->
   <div id="result-modal" class="result-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-modal-title" hidden>
     <div class="result-modal-card">
       <div class="result-modal-header">
@@ -224,11 +235,6 @@
         <div class="mission-times-area">
           <h3>各ミッションの所要時間</h3>
           <ol id="result-mission-times-list" class="mission-times-list"></ol>
-        </div>
-
-        <div id="result-roles-area" class="result-roles-area">
-          <h3>4色ボタンの役割（答え合わせ）</h3>
-          <ul id="result-roles-list" class="result-roles-list"></ul>
         </div>
       </div>
 
@@ -251,7 +257,6 @@
     <small>Web教材と実物デバイスで学ぶIoTの仕組み</small>
   </footer>
 
-  <!-- MQTT over WebSocket ライブラリ -->
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="../js/config.js"></script>
   <script src="../js/game.js"></script>
