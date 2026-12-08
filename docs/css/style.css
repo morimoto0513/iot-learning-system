@@ -1,13 +1,13 @@
 :root {
   /* 画像を基にした基本配色 */
   --color-primary: #97bdd6;
-  --color-primary-light: #c9ddea;
+  --color-primary-light: #d6e7f2;
   --color-primary-dark: #527c96;
 
   --color-secondary: #e3d2c0;
-  --color-secondary-light: #f1e8df;
+  --color-secondary-light: #f5ede4;
 
-  --color-background: #f1f1f1;
+  --color-background: #f4f6f8;
   --color-surface: #ffffff;
 
   --color-text: #334155;
@@ -17,9 +17,7 @@
   --color-success: #5f8f7b;
   --color-warning: #b97856;
 
-  --shadow-card:
-    0 12px 30px rgba(82, 124, 150, 0.12);
-
+  --shadow-card: 0 12px 30px rgba(82, 124, 150, 0.1);
   --content-width: 1120px;
   --border-radius-large: 24px;
   --border-radius-medium: 16px;
@@ -27,7 +25,6 @@
 }
 
 /* 基本設定 */
-
 * {
   box-sizing: border-box;
 }
@@ -40,15 +37,7 @@ body {
   margin: 0;
   color: var(--color-text);
   background: var(--color-background);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans",
-    "Yu Gothic",
-    "Meiryo",
-    sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   line-height: 1.75;
 }
 
@@ -81,7 +70,6 @@ h3 {
 }
 
 /* ヘッダー */
-
 .site-header {
   position: sticky;
   z-index: 10;
@@ -125,23 +113,17 @@ h3 {
   color: var(--color-primary-dark);
 }
 
-/* ヒーロー */
-
+/* ヒーロー（中央に白を広く挟み、両端だけ淡く色づくグラデーション） */
 .hero {
   overflow: hidden;
   padding: 88px 20px 76px;
-  background:
-    radial-gradient(
-      circle at 85% 25%,
-      rgba(227, 210, 192, 0.88) 0,
-      rgba(227, 210, 192, 0) 28%
-    ),
-    linear-gradient(
-      135deg,
-      var(--color-primary-light),
-      #eef5f8 58%,
-      var(--color-secondary-light)
-    );
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    #ffffff 24%,
+    #ffffff 76%,
+    var(--color-secondary-light) 100%
+  );
 }
 
 .hero-inner {
@@ -189,10 +171,7 @@ h3 {
   box-shadow: 0 8px 20px rgba(82, 124, 150, 0.25);
   font-weight: 700;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-button:hover {
@@ -206,7 +185,6 @@ h3 {
 }
 
 /* IoTの流れを示す簡易図 */
-
 .hero-visual {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1fr;
@@ -223,7 +201,7 @@ h3 {
   padding: 20px 14px;
   border: 1px solid rgba(82, 124, 150, 0.15);
   border-radius: var(--border-radius-large);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.95);
   box-shadow: var(--shadow-card);
   text-align: center;
 }
@@ -262,7 +240,6 @@ h3 {
 }
 
 /* 共通セクション */
-
 .content-section {
   width: min(calc(100% - 40px), var(--content-width));
   margin: 0 auto;
@@ -286,7 +263,6 @@ h3 {
 }
 
 /* 特徴カード */
-
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -330,7 +306,6 @@ h3 {
 }
 
 /* 学習の流れ */
-
 .flow-section {
   width: 100%;
   max-width: none;
@@ -380,19 +355,18 @@ h3 {
 }
 
 /* 学習目標 */
-
 .goal-panel {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   align-items: start;
   padding: 44px;
   border-radius: var(--border-radius-large);
-  background:
-    linear-gradient(
-      135deg,
-      var(--color-secondary-light),
-      var(--color-surface)
-    );
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-light) 0%,
+    #ffffff 32%,
+    #ffffff 100%
+  );
   box-shadow: var(--shadow-card);
   gap: 44px;
 }
@@ -409,7 +383,7 @@ h3 {
   position: relative;
   padding: 14px 18px 14px 44px;
   border-radius: var(--border-radius-small);
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--color-background);
 }
 
 .goal-list li::before {
@@ -422,7 +396,6 @@ h3 {
 }
 
 /* 最下部 */
-
 .start-section {
   padding: 24px 20px 90px;
 }
@@ -432,8 +405,16 @@ h3 {
   margin: 0 auto;
   padding: 42px 24px;
   border-radius: var(--border-radius-large);
-  background: var(--color-primary);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    #ffffff 25%,
+    #ffffff 75%,
+    var(--color-secondary-light) 100%
+  );
+  border: 1px solid var(--color-border);
   text-align: center;
+  box-shadow: var(--shadow-card);
 }
 
 .start-panel p {
@@ -451,7 +432,6 @@ h3 {
 }
 
 /* フッター */
-
 .site-footer {
   padding: 34px 20px;
   color: var(--color-text-light);
@@ -464,8 +444,6 @@ h3 {
   color: var(--color-primary-dark);
   font-weight: 700;
 }
-
-/* タブレット・スマートフォン */
 
 @media (max-width: 880px) {
   .hero-inner {
@@ -528,8 +506,6 @@ h3 {
     padding: 30px 22px;
   }
 }
-
-/* 動きを減らす設定を使用している場合 */
 
 @media (prefers-reduced-motion: reduce) {
   html {
