@@ -1,25 +1,6 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const MISSION_TITLES = {
-    easy: [
-      "第1問：明るさを維持しよう",
-      "第2問：高照度＋黒ボタン確定",
-      "第3問：自動消灯を体験しよう",
-      "第4問：制限時間内に維持",
-      "第5問：3段階変化＋黒ボタン",
-      "第6問：総仕上げスピード連打"
-    ],
-    hard: [
-      "第1問：声の指示で維持しよう",
-      "第2問：高照度＋黒ボタン3回",
-      "第3問：暗闇への変化を体験",
-      "第4問：制限時間内にピンポイント確定",
-      "第5問：3段階変化＋維持",
-      "第6問：総動員タイムアタック"
-    ]
-  };
-
   const TYPE_LABELS = {
     hold: "維持ミッション",
     black: "黒ボタン確定ミッション",
@@ -39,17 +20,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // ハードモード蓋カバー案内バナー
   const hardCoverBanner = document.getElementById("hard-cover-banner");
 
-  // ヒント要素
-  const toggleHintBtn = document.getElementById("toggle-hint-btn");
-  const closeHintBtn = document.getElementById("close-hint-btn");
-  const hintPanel = document.getElementById("hint-panel");
-  const hintModeLead = document.getElementById("hint-mode-lead");
-  const hintRolesList = document.getElementById("hint-roles-list");
-  const hintTipText = document.getElementById("hint-tip-text");
+  // ヒント1・ヒント2要素
+  const toggleHint1Btn = document.getElementById("toggle-hint1-btn");
+  const closeHint1Btn = document.getElementById("close-hint1-btn");
+  const hint1Panel = document.getElementById("hint1-panel");
+  const hint1ModeLead = document.getElementById("hint1-mode-lead");
+  const hint1RolesList = document.getElementById("hint1-roles-list");
+  const hint1TipText = document.getElementById("hint1-tip-text");
+
+  const toggleHint2Btn = document.getElementById("toggle-hint2-btn");
+  const closeHint2Btn = document.getElementById("close-hint2-btn");
+  const hint2Panel = document.getElementById("hint2-panel");
+  const hint2ButtonName = document.getElementById("hint2-button-name");
+  const hint2EffectText = document.getElementById("hint2-effect-text");
 
   // ミッション表示要素
-  const prevMissionTitle = document.getElementById("prev-mission-title");
-  const nextMissionTitle = document.getElementById("next-mission-title");
   const missionStepBadge = document.getElementById("mission-step-badge");
   const missionTypeBadge = document.getElementById("mission-type-badge");
   const missionTimerBadge = document.getElementById("mission-timer-badge");
@@ -83,43 +68,54 @@ document.addEventListener("DOMContentLoaded", () => {
   let resultModalShownForRun = false;
 
   // ==========================================
-  // 1. ヒント表示の切り替え
+  // 1. ヒント1・ヒント2表示の切り替え
   // ==========================================
-  function updateHintContent(mode) {
+  function updateHint1Content(mode) {
     if (mode === "hard") {
-      hintModeLead.textContent =
+      hint1ModeLead.textContent =
         "【HARDモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
-      hintRolesList.innerHTML = `
+      hint1RolesList.innerHTML = `
         <li><strong>実行：</strong>現在の「向き」と「変化幅」で明るさを変える</li>
         <li><strong>向き反転：</strong>変化する方向を「上げ(+)」と「下げ(-)」で切り替える（押しただけでは照度は変わりません）</li>
         <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える（押しただけでは照度は変わりません）</li>
         <li><strong>明るさ反転：</strong>明るさを「100% - 現在の明るさ」に反転させる（暗いときは一気に明るくなります）</li>
       `;
-      hintTipText.textContent =
+      hint1TipText.textContent =
         "コツ：押しても照度が変わらないボタンが2つあります！それを押した後に「実行ボタン」を押して変化を確かめましょう。";
     } else {
-      hintModeLead.textContent =
+      hint1ModeLead.textContent =
         "【EASYモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
-      hintRolesList.innerHTML = `
+      hint1RolesList.innerHTML = `
         <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
         <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
         <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える（押しただけでは照度は変わりません）</li>
         <li><strong>LED全消灯：</strong>明るさを一気に 0%（消灯）にする</li>
       `;
-      hintTipText.textContent =
+      hint1TipText.textContent =
         "コツ：まずは1回ずつボタンを押し、「上がるボタン」「下がるボタン」「全消灯ボタン」を声に出して共有しましょう！";
     }
   }
 
-  toggleHintBtn.addEventListener("click", () => {
-    const isHidden = hintPanel.hidden;
-    hintPanel.hidden = !isHidden;
-    toggleHintBtn.setAttribute("aria-expanded", String(isHidden));
+  toggleHint1Btn.addEventListener("click", () => {
+    const isHidden = hint1Panel.hidden;
+    hint1Panel.hidden = !isHidden;
+    toggleHint1Btn.setAttribute("aria-expanded", String(isHidden));
   });
 
-  closeHintBtn.addEventListener("click", () => {
-    hintPanel.hidden = true;
-    toggleHintBtn.setAttribute("aria-expanded", "false");
+  closeHint1Btn.addEventListener("click", () => {
+    hint1Panel.hidden = true;
+    toggleHint1Btn.setAttribute("aria-expanded", "false");
+  });
+
+  toggleHint2Btn.addEventListener("click", () => {
+    const isHidden = hint2Panel.hidden;
+    hint2Panel.hidden = !isHidden;
+    toggleHint2Btn.setAttribute("aria-expanded", String(isHidden));
+  });
+
+  closeHint2Btn.addEventListener("click", () => {
+    hint2Panel.hidden = true;
+    toggleHint2Btn.setAttribute("aria-expanded", "false");
   });
 
   // ==========================================
@@ -254,7 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = data.status || "idle";
     const mode = data.mode;
     const lux = typeof data.lux === "number" ? data.lux : null;
-    const mIdx = typeof data.mission_index === "number" ? data.mission_index : 0;
     const totalMissions = data.total_missions || 6;
     const mission = data.mission || null;
 
@@ -264,9 +259,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     lastStatus = status;
 
-    updateHintContent(mode);
+    updateHint1Content(mode);
 
-    // ハードモード選択・プレイ中は「星のマークがついた蓋でセンサ部分を覆ってください」を表示
+    // ヒント2：今押したボタンと効果を更新
+    if (data.last_pressed_button && data.last_pressed_effect) {
+      hint2ButtonName.textContent = data.last_pressed_button;
+      hint2EffectText.textContent = data.last_pressed_effect;
+    } else {
+      hint2ButtonName.textContent = "まだボタンが押されていません";
+      hint2EffectText.textContent = "---";
+    }
+
+    // ハードモード選択・プレイ中は蓋カバー案内バナーを表示
     hardCoverBanner.hidden = mode !== "hard";
 
     if (mode === "easy") {
@@ -286,8 +290,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (status === "idle" || !mission) {
-      prevMissionTitle.textContent = "なし";
-      nextMissionTitle.textContent = "難易度を選択すると開始します";
       missionStepBadge.textContent = "STANDBY";
       missionTypeBadge.textContent = "待機中";
       missionTimerBadge.hidden = true;
@@ -305,14 +307,6 @@ document.addEventListener("DOMContentLoaded", () => {
       updateLuxMeter(lux, null, null, mode);
       return;
     }
-
-    const titleList = MISSION_TITLES[mode] || [];
-    prevMissionTitle.textContent =
-      mIdx > 0 ? titleList[mIdx - 1] || `第${mIdx}問` : "なし（最初の問題です）";
-    nextMissionTitle.textContent =
-      mIdx + 1 < totalMissions
-        ? titleList[mIdx + 1] || `第${mIdx + 2}問`
-        : "なし（これが最終問題です！）";
 
     missionStepBadge.textContent = `MISSION ${mission.id} / ${totalMissions}`;
     missionTypeBadge.textContent = TYPE_LABELS[mission.type] || "ミッション";
@@ -425,7 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   startHardBtn.addEventListener("click", () => {
-    // クリック直後に即座に蓋カバー案内バナーを表示
     hardCoverBanner.hidden = false;
     sendCommand({ action: "start", mode: "hard" });
   });
