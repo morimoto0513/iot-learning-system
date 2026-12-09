@@ -41,17 +41,17 @@
   padding: 40px 0 84px;
 }
 
-/* ページ上部タイトルバナー（左端：青 → 中央：白 → 右端：ベージュ） */
+/* ページ上部タイトルバナー（白を広く挟み、両端のみ淡く着色） */
 .page-banner {
-  margin-bottom: 30px;
-  padding: 38px 36px;
-  border: 1px solid rgba(82, 124, 150, 0.18);
+  margin-bottom: 32px;
+  padding: 40px 36px;
+  border: 1px solid rgba(82, 124, 150, 0.16);
   border-radius: var(--border-radius-large);
   background: linear-gradient(
     135deg,
     var(--color-primary-light) 0%,
-    var(--color-surface) 28%,
-    var(--color-surface) 72%,
+    #ffffff 22%,
+    #ffffff 78%,
     var(--color-secondary-light) 100%
   );
   box-shadow: var(--shadow-card);
