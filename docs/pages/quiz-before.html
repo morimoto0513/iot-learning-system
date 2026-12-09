@@ -31,6 +31,37 @@
       <p>ここまで学んだ「IoTの仕組みと構成要素」について確認します。</p>
     </section>
 
+    <!-- 参加者ID登録（一番上の分かりやすい位置） -->
+    <section class="participant-id-card" aria-label="参加者IDの登録">
+      <h2><span class="heading-badge">ID</span>はじめに：あなたの参加者IDを登録してください</h2>
+      <p>
+        学習記録（クイズ・ゲーム結果）を個人ごとに保存するため、<strong>出席番号（または個人番号）＋ローマ字の氏名</strong>を入力してください。<br>
+        （例：番号が <code>5</code>、名前が <code>ISATOU</code> の場合 → <code>5ISATOU</code> と入力）
+      </p>
+
+      <div class="id-input-row">
+        <span id="date-prefix-display" class="id-prefix-box">1209_</span>
+        <input
+          id="participant-suffix-input"
+          class="id-text-input"
+          type="text"
+          placeholder="例: 5ISATOU"
+          autocomplete="off"
+        >
+        <button id="save-participant-id-btn" class="primary-button" type="button">
+          IDを確定する
+        </button>
+      </div>
+
+      <div class="id-preview-banner">
+        <div>
+          <span>登録されるID：</span>
+          <span id="full-id-preview" class="id-preview-code">未入力</span>
+        </div>
+        <span id="id-save-status" class="id-saved-status" aria-live="polite"></span>
+      </div>
+    </section>
+
     <section class="placeholder-card">
       <span class="placeholder-tag">構成用ベースページ（クイズ問題は後日追加）</span>
       <h2>理解度確認クイズ（体験前）</h2>
@@ -54,5 +85,58 @@
     <p>IoT体験学習教材</p>
     <small>Web教材と実物デバイスで学ぶIoTの仕組み</small>
   </footer>
+
+  <script src="../js/logger.js"></script>
+  <script>
+    "use strict";
+    document.addEventListener("DOMContentLoaded", () => {
+      const prefixEl = document.getElementById("date-prefix-display");
+      const suffixInput = document.getElementById("participant-suffix-input");
+      const saveBtn = document.getElementById("save-participant-id-btn");
+      const previewEl = document.getElementById("full-id-preview");
+      const statusEl = document.getElementById("id-save-status");
+
+      const todayPrefix = IoTLogger.getTodayPrefix();
+      prefixEl.textContent = `${todayPrefix}_`;
+
+      // すでに保存済みのIDがあれば復元
+      const existingId = IoTLogger.getParticipantId();
+      if (existingId) {
+        const parts = existingId.split("_");
+        if (parts.length >= 2) {
+          prefixEl.textContent = `${parts[0]}_`;
+          suffixInput.value = parts.slice(1).join("");
+        }
+        previewEl.textContent = existingId;
+        statusEl.textContent = "✓ 登録済み（以降のページへ自動引き継ぎされます）";
+      }
+
+      function updatePreviewAndSave(showSavedMsg) {
+        const cleanSuffix = IoTLogger.sanitizeSuffix(suffixInput.value);
+        suffixInput.value = cleanSuffix;
+        if (!cleanSuffix) {
+          previewEl.textContent = "未入力";
+          statusEl.textContent = "";
+          return;
+        }
+        const fullId = `${todayPrefix}_${cleanSuffix}`;
+        previewEl.textContent = fullId;
+        IoTLogger.setParticipantId(fullId);
+        if (showSavedMsg) {
+          statusEl.textContent = `✓ 「${fullId}」で登録しました！`;
+        }
+      }
+
+      suffixInput.addEventListener("input", () => updatePreviewAndSave(false));
+      saveBtn.addEventListener("click", () => {
+        if (!IoTLogger.sanitizeSuffix(suffixInput.value)) {
+          statusEl.textContent = "※ 番号＋ローマ字氏名を入力してください（例: 5ISATOU）";
+          suffixInput.focus();
+          return;
+        }
+        updatePreviewAndSave(true);
+      });
+    });
+  </script>
 </body>
 </html>
