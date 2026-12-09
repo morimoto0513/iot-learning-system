@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-game-btn");
   const startEasyBtn = document.getElementById("start-easy-btn");
   const startHardBtn = document.getElementById("start-hard-btn");
+  const gamePlaySection = document.getElementById("game-play-section");
 
   // ハードモード蓋カバー案内バナー
   const hardCoverBanner = document.getElementById("hard-cover-banner");
@@ -86,7 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 1. ヒント1・ヒント2表示の切り替え
+  // 1. ミッション・照度・メーター位置へ自動スクロール
+  // ==========================================
+  function scrollToGamePlay() {
+    if (!gamePlaySection) {
+      return;
+    }
+    window.requestAnimationFrame(() => {
+      gamePlaySection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  // ==========================================
+  // 2. ヒント1・ヒント2表示の切り替え
   // ==========================================
   function updateHint1Content(mode) {
     if (!hint1ModeLead || !hint1RolesList || !hint1TipText) {
@@ -149,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 2. MQTT接続とコマンド送信
+  // 3. MQTT接続とコマンド送信
   // ==========================================
   function setConnectionState(state, text) {
     if (!mqttBadge) {
@@ -217,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 3. 照度メーター描画（モード別に最大値を自動切替）
+  // 4. 照度メーター描画（モード別に最大値を自動切替）
   // ==========================================
   function getMeterMax(mode) {
     return mode === "hard" ? 600 : 1200;
@@ -294,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 4. ゲーム状態の画面反映
+  // 5. ゲーム状態の画面反映
   // ==========================================
   function renderGameState(data) {
     const status = data.status || "idle";
@@ -524,7 +537,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // IoTLoggerが読み込まれている場合は学習ログへ自動保存
     if (typeof IoTLogger !== "undefined") {
       const modeLabel = data.mode === "hard" ? "ハード" : "イージー";
       const rec = IoTLogger.recordGameRun({
@@ -545,12 +557,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 5. ボタン操作イベント登録
+  // 6. ボタン操作イベント登録
   // ==========================================
   if (startEasyBtn) {
     startEasyBtn.addEventListener("click", () => {
       if (hardCoverBanner) hardCoverBanner.hidden = true;
       sendCommand({ action: "start", mode: "easy" });
+      scrollToGamePlay();
     });
   }
 
@@ -558,6 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startHardBtn.addEventListener("click", () => {
       if (hardCoverBanner) hardCoverBanner.hidden = false;
       sendCommand({ action: "start", mode: "hard" });
+      scrollToGamePlay();
     });
   }
 
