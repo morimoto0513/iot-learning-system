@@ -1,14 +1,130 @@
-/* 難易度選択カード（コンパクト版） */
-.mode-select-card {
+/* ==========================================
+   協力型IoTゲーム画面専用スタイル（全量版）
+   ========================================== */
+
+.game-main {
+  width: min(calc(100% - 40px), 1040px);
+  margin: 0 auto;
+  padding: 28px 0 80px;
+}
+
+/* 上部ステータスバー */
+.game-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   margin-bottom: 22px;
-  padding: 20px 24px;
-  border: 1px solid rgba(82, 124, 150, 0.22);
+  padding: 16px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-label {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status-value {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.time-mono {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary-dark);
+  font-size: 1.15rem;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.connection-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.connection-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.connection-badge.is-connecting {
+  color: var(--color-warning);
+  background: var(--color-secondary-light);
+}
+
+.connection-badge.is-connected {
+  color: var(--color-success);
+  background: #e6f2ed;
+}
+
+.connection-badge.is-disconnected {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.log-count-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.reset-button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-light);
+  background: var(--color-background);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reset-button:hover {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+}
+
+/* 難易度選択カード（白を広く挟み、両端のみ淡く着色） */
+.mode-select-card {
+  margin-bottom: 24px;
+  padding: 24px 28px;
+  border: 1px solid rgba(82, 124, 150, 0.18);
   border-radius: var(--border-radius-large);
   background: linear-gradient(
     135deg,
-    var(--color-primary-light),
-    #f2f7fa 55%,
-    var(--color-secondary-light)
+    var(--color-primary-light) 0%,
+    #ffffff 22%,
+    #ffffff 78%,
+    var(--color-secondary-light) 100%
   );
   box-shadow: var(--shadow-card);
 }
@@ -19,17 +135,17 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 20px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .mode-select-header .section-label {
-  margin-bottom: 2px;
-  font-size: 0.8rem;
+  margin-bottom: 4px;
+  font-size: 0.82rem;
 }
 
 .mode-select-card h1 {
   margin-bottom: 0;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
 }
 
 .mode-lead {
@@ -41,7 +157,7 @@
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
 .mode-option-card {
@@ -49,7 +165,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-medium);
   background: var(--color-surface);
@@ -62,8 +178,8 @@
 }
 
 .mode-option-body h2 {
-  margin-bottom: 2px;
-  font-size: 1.2rem;
+  margin-bottom: 4px;
+  font-size: 1.22rem;
 }
 
 .hard-cap-note {
@@ -89,13 +205,446 @@
   background: #9f6243;
 }
 
-.log-count-pill {
+/* ミッション表示エリア */
+.mission-board {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mission-adjacent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-small);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-text-light);
+  opacity: 0.78;
+  font-size: 0.86rem;
+}
+
+.adj-label {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-background);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adj-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mission-current {
+  padding: 28px 32px;
+  border: 3px solid var(--color-primary-dark);
+  border-radius: var(--border-radius-large);
+  background: var(--color-surface);
+  box-shadow: 0 14px 32px rgba(82, 124, 150, 0.16);
+}
+
+.mission-current-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mission-number-badge {
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: var(--color-surface);
+  background: var(--color-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.mission-type-badge {
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  color: var(--color-warning);
+  background: var(--color-secondary-light);
   font-size: 0.82rem;
   font-weight: 800;
+}
+
+.current-mission-title {
+  margin-bottom: 10px;
+  color: #1e293b;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 800;
+}
+
+.current-mission-instruction {
+  margin-bottom: 20px;
+  color: var(--color-text);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.mission-progress-box {
+  padding: 16px 20px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-background);
+}
+
+.mission-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+}
+
+.mission-progress-header strong {
+  color: var(--color-primary-dark);
+  font-size: 1rem;
+}
+
+.progress-track {
+  height: 14px;
+  border-radius: 999px;
+  background: #dce4e9;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-success);
+  transition: width 0.15s ease;
+}
+
+/* 照度数値・目標範囲カード */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.lux-readout-card,
+.target-range-card {
+  padding: 26px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card-sub-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text-light);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.lux-big-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #1e293b;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-unit {
+  color: var(--color-text-light);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.range-judge {
+  display: inline-block;
+  margin-bottom: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.range-judge.is-waiting {
+  color: var(--color-text-light);
+  background: var(--color-background);
+}
+
+.range-judge.is-in-range {
+  color: #ffffff;
+  background: var(--color-success);
+}
+
+.range-judge.is-out-range {
+  color: var(--color-warning);
+  background: var(--color-secondary-light);
+}
+
+.target-range-text {
+  margin-bottom: 12px;
+  color: var(--color-primary-dark);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.feedback-line {
+  margin-bottom: 0;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-small);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+/* 照度メーター */
+.meter-card {
+  margin-bottom: 24px;
+  padding: 26px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.meter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 12px;
+}
+
+.meter-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.legend-target {
+  color: var(--color-success);
+}
+
+.legend-current {
+  color: var(--color-primary-dark);
+}
+
+.lux-meter-wrapper {
+  padding-top: 10px;
+}
+
+.lux-meter-bar {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cbd5e1 0%, #e2e8f0 50%, #fef3c7 100%);
+  border: 1px solid var(--color-border);
+}
+
+.meter-target-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(59, 122, 98, 0.42);
+  border: 2px solid var(--color-success);
+  transition: left 0.2s ease, width 0.2s ease;
+}
+
+.meter-current-marker {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease;
+}
+
+.marker-tooltip {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 実機なしシミュレーター */
+.mock-panel {
+  margin-top: 18px;
+  padding: 14px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius-medium);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 0.88rem;
+}
+
+.mock-panel summary {
+  color: var(--color-text-light);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mock-body {
+  margin-top: 14px;
+}
+
+.mock-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.mock-slider-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* 結果モーダル（CLEAR / TIME UP） */
+.result-modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(30, 41, 59, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.result-modal-backdrop[hidden] {
+  display: none;
+}
+
+.result-modal-card {
+  width: min(100%, 620px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 34px 32px;
+  border-radius: var(--border-radius-large);
+  background: var(--color-surface);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+}
+
+.result-modal-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.result-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: var(--color-success);
+  background: #e6f2ed;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.result-tag.is-timeout {
+  color: var(--color-warning);
+  background: var(--color-secondary-light);
+}
+
+.result-modal-header h2 {
+  margin-bottom: 6px;
+  color: var(--color-primary-dark);
+  font-size: 2.6rem;
+  letter-spacing: 0.04em;
+}
+
+.result-modal-header p {
+  margin-bottom: 0;
+  color: var(--color-text-light);
+}
+
+.result-summary-box {
+  padding: 20px 22px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-background);
+  margin-bottom: 24px;
+}
+
+.total-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.05rem;
+}
+
+.total-time-row strong {
+  color: var(--color-primary-dark);
+  font-size: 1.45rem;
+}
+
+.mission-times-area h3,
+.result-roles-area h3 {
+  margin-bottom: 10px;
+  color: var(--color-text);
+  font-size: 0.96rem;
+}
+
+.mission-times-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 18px;
+  margin: 0 0 18px;
+  padding-left: 20px;
+  font-size: 0.9rem;
+}
+
+.result-roles-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.result-roles-list li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-weight: 700;
 }
 
 .log-saved-note {
@@ -104,4 +653,30 @@
   font-size: 0.9rem;
   font-weight: 800;
   text-align: center;
+}
+
+.result-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .mode-grid,
+  .sensor-grid,
+  .mission-times-list,
+  .result-roles-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-option-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mission-current {
+    padding: 22px 20px;
+  }
 }
