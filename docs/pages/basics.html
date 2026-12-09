@@ -20,13 +20,13 @@
   <div class="step-progress-bar">
     <div class="step-progress-inner">
       <span class="step-badge">STEP 2 / 9</span>
-      <span class="step-title-text">基礎学習①：IoTとは何か</span>
+      <span class="step-title-text">IoTとは何か</span>
     </div>
   </div>
 
   <main class="learning-main">
     <section class="page-banner">
-      <p class="section-label">BASIC KNOWLEDGE 01</p>
+      <p class="section-label">WHAT IS IoT?</p>
       <h1>IoTとは何か</h1>
       <p>
         身の回りの「モノ」がインターネットなどのネットワークにつながる仕組み（IoT）の基本と、導入によるメリットを学びます。
@@ -34,26 +34,21 @@
     </section>
 
     <!-- 01 IoTの定義 -->
-    <section class="content-section">
-      <div class="section-heading-row">
-        <span class="heading-circle">01</span>
-        <h2>IoTの定義</h2>
-      </div>
-      <div class="iot-definition-hero">
-        <p>
-          IoT（Internet of Things：モノのインターネット）とは、身の回りのさまざまな「モノ」にセンサや通信機能を搭載し、インターネットなどのネットワークにつなぐ仕組みのことです。
-        </p>
-      </div>
-    </section>
-
-    <!-- 02 ネットワークにつながる3つの意味（縦並びで読みやすく） -->
-    <section class="content-section section-tint-beige">
-      <div class="section-heading-row">
-        <span class="heading-circle">02</span>
-        <h2>ネットワークにつながる3つの意味</h2>
-      </div>
+    <article class="learning-card">
+      <h2><span class="heading-badge">01</span>IoTの定義</h2>
       <p>
-        モノがネットワークにつながることで、離れた場所からでも次の3つのことができるようになります。
+        <strong class="em-mark">IoT（Internet of Things）</strong>とは、身の回りのさまざまな<strong class="em-mark">「モノ」にセンサや通信機能を搭載し、インターネットなどのネットワークにつなぐ仕組み</strong>のことです。
+      </p>
+      <p>
+        これまでパソコンやスマートフォンだけが接続されていたネットワークに、家電・自動車・センサ・工場の機械などがつながることで、離れた場所から状態を確認したり操作したりできるようになります。
+      </p>
+    </article>
+
+    <!-- 02 ネットワークにつながる3つの意味 -->
+    <article class="learning-card beige-card">
+      <h2><span class="heading-badge">02</span>ネットワークにつながる3つの意味</h2>
+      <p>
+        モノがネットワークにつながることで、離れた場所からでも次の<strong class="em-mark">3つのこと</strong>ができるようになります。
       </p>
 
       <div class="vertical-numbered-list">
@@ -62,7 +57,7 @@
           <div class="vertical-numbered-body">
             <h3>モノの状態を知る（情報取得）</h3>
             <p>
-              センサを使って「温度・明るさ・湿度・動き」などの現実世界の変化を数値データとして読み取り、ネットワーク経由で離れた場所へ送ります。
+              <strong class="em-mark">センサ</strong>を使って「温度・明るさ・湿度・動き」などの現実世界の変化を数値データとして読み取り、ネットワーク経由で離れた場所へ送ります。
             </p>
           </div>
         </div>
@@ -72,7 +67,7 @@
           <div class="vertical-numbered-body">
             <h3>データを共有・表示する（可視化）</h3>
             <p>
-              送られてきた数値データをPCやスマートフォンの画面に分かりやすく表示し、人間が状況を判断したり記録したりできるようにします。
+              送られてきた数値データをPCやスマートフォンの画面に分かりやすく表示し、<strong class="em-mark">人間が状況を判断したり記録したりできる</strong>ようにします。
             </p>
           </div>
         </div>
@@ -82,80 +77,66 @@
           <div class="vertical-numbered-body">
             <h3>モノを動かす（遠隔操作・自動制御）</h3>
             <p>
-              画面を見た人の操作や、センサの数値条件に合わせて、離れた場所にある照明・モーター・空調などの機器を動かしたり止めたりします。
+              画面を見た人の操作や、センサの数値条件に合わせて、離れた場所にある照明・モーター・空調などの機器を<strong class="em-mark">動かしたり止めたりします</strong>。
             </p>
           </div>
         </div>
       </div>
-    </section>
+    </article>
 
-    <!-- 03 身近なIoTの例（正方形イラスト枠付き） -->
-    <section class="content-section">
-      <div class="section-heading-row">
-        <span class="heading-circle">03</span>
-        <h2>身近なIoTの例</h2>
-      </div>
+    <!-- 03 身近なIoTの例（2×2グリッド・イラストメイン） -->
+    <article class="learning-card">
+      <h2><span class="heading-badge">03</span>身近なIoTの例</h2>
       <p>
         IoTはすでに家庭や学校、工場、農業などさまざまな場面で使われています。
       </p>
 
-      <div class="example-media-list">
-        <div class="example-media-row">
-          <div class="example-square-thumb">
+      <div class="example-grid-2x2">
+        <div class="example-grid-card">
+          <h3>スマート家電</h3>
+          <div class="example-image-frame">
             <img src="../assets/images/iot-example-1.png" alt="スマート家電のイラスト">
           </div>
-          <div class="example-media-text">
-            <h3>スマート家電</h3>
-            <p>
-              外出先からスマートフォンで部屋の温度を確認し、帰宅前にエアコンや照明の電源を遠隔操作できます。
-            </p>
-          </div>
+          <p>
+            外出先からスマートフォンで部屋の温度を確認し、帰宅前にエアコンや照明の電源を遠隔操作できます。
+          </p>
         </div>
 
-        <div class="example-media-row">
-          <div class="example-square-thumb">
+        <div class="example-grid-card">
+          <h3>高齢者・子どもの見守り</h3>
+          <div class="example-image-frame">
             <img src="../assets/images/iot-example-2.png" alt="高齢者・子どもの見守りのイラスト">
           </div>
-          <div class="example-media-text">
-            <h3>高齢者・子どもの見守り</h3>
-            <p>
-              ドアの開閉センサや人感センサの反応を家族のスマートフォンに通知し、離れた場所から安全を見守ることができます。
-            </p>
-          </div>
+          <p>
+            ドアの開閉センサや人感センサの反応を家族のスマートフォンに通知し、離れた場所から安全を見守ることができます。
+          </p>
         </div>
 
-        <div class="example-media-row">
-          <div class="example-square-thumb">
+        <div class="example-grid-card">
+          <h3>スマート農業</h3>
+          <div class="example-image-frame">
             <img src="../assets/images/iot-example-3.png" alt="スマート農業のイラスト">
           </div>
-          <div class="example-media-text">
-            <h3>スマート農業</h3>
-            <p>
-              ビニールハウス内の温度・湿度・土壌の水分量をセンサで測り、データに応じて自動で水やりや換気を行います。
-            </p>
-          </div>
+          <p>
+            ビニールハウス内の温度・湿度・土壌の水分量をセンサで測り、データに応じて自動で水やりや換気を行います。
+          </p>
         </div>
 
-        <div class="example-media-row">
-          <div class="example-square-thumb">
+        <div class="example-grid-card">
+          <h3>工場・インフラの設備監視</h3>
+          <div class="example-image-frame">
             <img src="../assets/images/iot-example-4.png" alt="工場・インフラの設備監視のイラスト">
           </div>
-          <div class="example-media-text">
-            <h3>工場・インフラの設備監視</h3>
-            <p>
-              機械の振動や温度データを常に監視することで、離れた管理画面から異常の兆候をいち早く発見できます。
-            </p>
-          </div>
+          <p>
+            機械の振動や温度データを常に監視することで、離れた管理画面から異常の兆候をいち早く発見できます。
+          </p>
         </div>
       </div>
-    </section>
+    </article>
 
-    <!-- 04 IoTを導入するメリット（新規追加） -->
-    <section class="content-section section-tint-blue">
-      <div class="section-heading-row">
-        <span class="heading-circle">04</span>
-        <h2>IoTを導入するメリット</h2>
-      </div>
+    <!-- 04 IoTを導入するメリット -->
+    <article class="learning-card blue-card">
+      <h2><span class="heading-badge">04</span>IoTを導入するメリット</h2>
       <p>
         IoTを社会や生活に取り入れることで、これまでの「人がその場に行って確認・操作する」仕組みにはなかった大きなメリットが生まれます。
       </p>
@@ -191,7 +172,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </article>
 
     <div class="page-nav-actions">
       <a href="./pre-survey.html" class="secondary-button">← 前のページへ</a>
