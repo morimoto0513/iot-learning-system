@@ -54,33 +54,33 @@
       </div>
     </section>
 
-    <!-- 難易度選択エリア -->
+    <!-- 難易度選択エリア（コンパクト版） -->
     <section id="mode-select-section" class="mode-select-card">
-      <p class="section-label">SELECT DIFFICULTY</p>
-      <h1>難易度を選択してスタート</h1>
-      <p class="mode-lead">
-        PC担当とデバイス担当に分かれて準備ができたら、挑戦するモードを選んでください。<br>
-        <strong>※ 黒ボタンの役割（目標達成の確定）はどちらの難易度でも固定です。</strong>
-      </p>
+      <div class="mode-select-header">
+        <div>
+          <p class="section-label">SELECT DIFFICULTY</p>
+          <h1>難易度を選択してスタート</h1>
+        </div>
+        <p class="mode-lead">
+          1回目は<strong>イージー</strong>、2回目は担当を交代して<strong>ハード</strong>を選択してください。
+        </p>
+      </div>
 
       <div class="mode-grid">
         <article class="mode-option-card easy-card">
-          <span class="mode-tag">1回目におすすめ</span>
-          <h2>イージー（EASY）</h2>
-          <p>
-            基本的な役割（上げる・下げる・幅切替・全消灯）でプレイします。まずは操作感と連携に慣れましょう。
-          </p>
+          <div class="mode-option-body">
+            <h2>イージー</h2>
+          </div>
           <button id="start-easy-btn" class="primary-button" type="button">
             イージーで開始
           </button>
         </article>
 
         <article class="mode-option-card hard-card">
-          <span class="mode-tag hard-tag">2回目・担当交代後に挑戦</span>
-          <h2>ハード（HARD）</h2>
-          <p>
-            特殊な役割（実行・向き反転・幅切替・明るさ反転）を含む構成です。<strong>★ 星のマークがついた蓋でセンサ部分を覆って</strong>挑戦します。
-          </p>
+          <div class="mode-option-body">
+            <h2>ハード</h2>
+            <p class="hard-cap-note">★ 星のマークがついた蓋でセンサ部分を覆って挑戦します。</p>
+          </div>
           <button id="start-hard-btn" class="primary-button hard-btn" type="button">
             ハードで開始
           </button>
@@ -88,17 +88,8 @@
       </div>
     </section>
 
-    <!-- ハードモード専用：蓋カバー案内バナー -->
-    <section id="hard-cover-banner" class="hard-cover-banner" role="alert" hidden>
-      <div class="hard-cover-icon">★</div>
-      <div class="hard-cover-text">
-        <strong>ハードモードの準備：星のマークがついた蓋でセンサ部分を覆ってください</strong>
-        <p>外からの光を遮り、内部LEDの明るさ変化だけを頼りに協力してクリアを目指しましょう！</p>
-      </div>
-    </section>
-
-    <!-- ヒント1・ヒント2・LED全消灯ボタン（難易度選択よりも下に配置） -->
-    <section class="utility-actions-bar" aria-label="ヒントとLED操作">
+    <!-- ヒント1・ヒント2・LED全消灯ボタン（難易度選択後にここが画面最上部に来る） -->
+    <section id="utility-actions-bar" class="utility-actions-bar" aria-label="ヒントとLED操作">
       <button id="toggle-hint1-btn" class="hint-button" type="button" aria-expanded="false">
         💡 ヒント1（ボタンの内容）
       </button>
@@ -108,6 +99,15 @@
       <button id="led-off-btn" class="led-off-button" type="button">
         ⏻ LED全消灯（オフ）
       </button>
+    </section>
+
+    <!-- ハードモード専用：蓋カバー案内バナー -->
+    <section id="hard-cover-banner" class="hard-cover-banner" role="alert" hidden>
+      <div class="hard-cover-icon">★</div>
+      <div class="hard-cover-text">
+        <strong>ハードモードの準備：星のマークがついた蓋でセンサ部分を覆ってください</strong>
+        <p>外からの光を遮り、内部LEDの明るさ変化だけを頼りに協力してクリアを目指しましょう！</p>
+      </div>
     </section>
 
     <!-- ヒント1パネル：4色ボタンに入りうる効果の候補 -->
@@ -148,7 +148,7 @@
       </div>
     </section>
 
-    <!-- プレイ中メインダッシュボード（難易度選択後にここへ自動スクロール） -->
+    <!-- プレイ中メインダッシュボード -->
     <section id="game-play-section" class="game-dashboard" aria-label="ゲームプレイ画面">
       <div class="mission-board">
         <div class="mission-current">
@@ -194,7 +194,7 @@
         </div>
 
         <div class="target-range-card">
-          <span id="target-range-label" class="card-sub-label">現在の目標範囲</span>
+          <span class="card-sub-label">現在の目標範囲</span>
           <div id="target-range-value" class="target-range-text">
             --- 〜 --- lx
           </div>
