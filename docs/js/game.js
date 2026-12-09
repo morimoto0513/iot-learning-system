@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-game-btn");
   const startEasyBtn = document.getElementById("start-easy-btn");
   const startHardBtn = document.getElementById("start-hard-btn");
-  const gamePlaySection = document.getElementById("game-play-section");
+  const utilityActionsBar = document.getElementById("utility-actions-bar");
 
   // ハードモード蓋カバー案内バナー
   const hardCoverBanner = document.getElementById("hard-cover-banner");
@@ -87,14 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 1. ミッション・照度・メーター位置へ自動スクロール
+  // 1. ヒントバーが画面最上部に来るようにスクロール
   // ==========================================
-  function scrollToGamePlay() {
-    if (!gamePlaySection) {
+  function scrollToHintBar() {
+    if (!utilityActionsBar) {
       return;
     }
     window.requestAnimationFrame(() => {
-      gamePlaySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      utilityActionsBar.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (mode === "hard") {
       hint1ModeLead.textContent =
-        "【HARDモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
+        "【ハード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
       hint1RolesList.innerHTML = `
         <li><strong>実行：</strong>現在の「向き」と「変化幅」で明るさを変える</li>
         <li><strong>向き反転：</strong>変化する方向を「上げ(+)」と「下げ(-)」で切り替える（押しただけでは照度は変わりません）</li>
@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "コツ：押しても照度が変わらないボタンが2つあります！それを押した後に「実行ボタン」を押して変化を確かめましょう。";
     } else {
       hint1ModeLead.textContent =
-        "【EASYモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
+        "【イージー】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
       hint1RolesList.innerHTML = `
         <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
         <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
@@ -344,9 +344,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (modeText) {
       if (mode === "easy") {
-        modeText.textContent = "イージー（EASY）";
+        modeText.textContent = "イージー";
       } else if (mode === "hard") {
-        modeText.textContent = "ハード（HARD）";
+        modeText.textContent = "ハード";
       } else {
         modeText.textContent = "未選択（待機中）";
       }
@@ -563,7 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startEasyBtn.addEventListener("click", () => {
       if (hardCoverBanner) hardCoverBanner.hidden = true;
       sendCommand({ action: "start", mode: "easy" });
-      scrollToGamePlay();
+      scrollToHintBar();
     });
   }
 
@@ -571,7 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startHardBtn.addEventListener("click", () => {
       if (hardCoverBanner) hardCoverBanner.hidden = false;
       sendCommand({ action: "start", mode: "hard" });
-      scrollToGamePlay();
+      scrollToHintBar();
     });
   }
 
