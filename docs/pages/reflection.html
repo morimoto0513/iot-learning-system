@@ -33,90 +33,114 @@
       </p>
     </section>
 
-    <!-- 01 ゲームの裏側で起きていたIoTの循環（mechanism.html の 8ステップと1対1対応） -->
+    <!-- 01 ゲームの裏側で起きていたIoTの循環（2枚目画像のデザイン） -->
     <article class="learning-card">
       <h2><span class="heading-badge">01</span>ゲームの裏側で起きていたIoTの循環</h2>
       <p>
-        「STEP 3：IoTを構成する要素」で学んだ<strong class="em-mark">8つの情報の循環</strong>は、さきほどのゲームの中でそれぞれ次の部品と操作に対応していました。
+        「STEP 3：IoTを構成する要素」で学んだ<strong class="em-mark">IoTの情報の循環（1〜7）</strong>は、さきほどのゲームの中でそれぞれ次の動きと対応していました。
       </p>
 
-      <div class="cycle-step-list" aria-label="ゲーム体験とIoTの情報の循環の対応">
-        <div class="cycle-step-row is-physical">
-          <span class="cycle-step-pill">STEP 1</span>
-          <div class="cycle-step-content">
-            <strong>現実世界（物理環境） → ブラインドボックス内の明るさ</strong>
-            <span>フタを閉めると外から直接見えない空間の光の強さ</span>
+      <div class="reflection-cycle-grid" aria-label="IoTの情報の循環とゲーム体験の対応">
+        <div class="cycle-diagram-bar reflection-col-header-left">IoTの情報の循環</div>
+        <div class="cycle-diagram-bar reflection-col-header-right">ゲームの裏側で起きていたIoTの循環</div>
+
+        <div class="reflection-divider-line" aria-hidden="true"></div>
+
+        <!-- 1 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">1</span>
+            入力・操作
+            <span>（人が働きかける）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>デバイス担当によるボタン操作</strong>
+          <p>筐体上の4色ボタンや黒ボタンを押して操作を入力します。</p>
+        </div>
 
-        <div class="cycle-step-row is-highlight">
-          <span class="cycle-step-pill">STEP 2</span>
-          <div class="cycle-step-content">
-            <strong>センサ（情報取得） → 照度センサ（VEML7700）</strong>
-            <span>ボックス内の明るさを測り、lx（ルクス）という数値データに変換</span>
+        <!-- 2 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">2</span>
+            アクチュエータ動作
+            <span>（機器が動く）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>白色LEDの点灯・明るさ変化</strong>
+          <p>ボタン操作の信号に応じて、ブラインドボックス内の白色LEDの光度が変わります。</p>
+        </div>
 
-        <div class="cycle-step-row">
-          <span class="cycle-step-pill">STEP 3</span>
-          <div class="cycle-step-content">
-            <strong>コンピュータ（データ処理） → Raspberry Pi</strong>
-            <span>センサの値を読み取り、目標範囲の判定やLEDの制御を実行</span>
+        <!-- 3 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">3</span>
+            センシング
+            <span>（情報取得）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>照度センサ（VEML7700）による明るさ測定</strong>
+          <p>変化したボックス内の明るさを照度センサが読み取り、lx（ルクス）の数値データへ変換します。</p>
+        </div>
 
-        <div class="cycle-step-row">
-          <span class="cycle-step-pill">STEP 4</span>
-          <div class="cycle-step-content">
-            <strong>ネットワーク（データ送信） → Wi-Fi・MQTT通信</strong>
-            <span>測定した照度データやゲームの進行状況をリアルタイムでPCへ送信</span>
+        <!-- 4 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">4</span>
+            データ処理
+            <span>（マイコンなど）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>Raspberry Pi による数値処理・条件判定</strong>
+          <p>センサから受け取った照度データを処理し、目標範囲に入っているかやクリア条件を判定します。</p>
+        </div>
 
-        <div class="cycle-step-row is-highlight">
-          <span class="cycle-step-pill">STEP 5</span>
-          <div class="cycle-step-content">
-            <strong>可視化（画面表示） → PCのWeb画面（照度数値・照度メーター）</strong>
-            <span>送られてきた数値を画面に表示し、目標範囲との差をひと目で把握</span>
+        <!-- 5 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">5</span>
+            ネットワーク通信
+            <span>（データ送信）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>Wi-Fi・MQTT通信によるリアルタイム送信</strong>
+          <p>測定した照度データやゲームの進行状況をネットワーク経由でPCへ届けます。</p>
+        </div>
 
-        <div class="cycle-step-row">
-          <span class="cycle-step-pill">STEP 6</span>
-          <div class="cycle-step-content">
-            <strong>人の判断（意思決定） → PC担当の判断と声掛け</strong>
-            <span>画面を見たPC担当が状況を判断し、「もっと明るく」など言葉で指示</span>
+        <!-- 6 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">6</span>
+            データ可視化
+            <span>（画面表示）</span>
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
+        <div class="reflection-right-cell">
+          <strong>PCのWeb画面への数値・照度メーター表示</strong>
+          <p>届いたデータを照度数値や照度メーターとしてWeb画面に表示し、目標範囲との差を可視化します。</p>
+        </div>
 
-        <div class="cycle-step-row">
-          <span class="cycle-step-pill">STEP 7</span>
-          <div class="cycle-step-content">
-            <strong>機器の操作（制御入力） → デバイス担当のボタン操作</strong>
-            <span>指示を聞いたデバイス担当が、4色ボタンや黒ボタンを押して操作を入力</span>
+        <!-- 7 -->
+        <div class="reflection-left-cell">
+          <div class="cycle-blue-box">
+            <span class="cycle-num-badge">7</span>
+            意思決定・次の行動
           </div>
         </div>
-        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
-
-        <div class="cycle-step-row is-physical">
-          <span class="cycle-step-pill">STEP 8</span>
-          <div class="cycle-step-content">
-            <strong>現実世界が変化（出力動作） → 白色LEDの明るさ変化</strong>
-            <span>ボタン操作に応じて白色LEDの光度が変わり、ボックス内の明るさが変化</span>
-          </div>
+        <div class="reflection-right-cell">
+          <strong>PC担当の判断と次の指示出し</strong>
+          <p>可視化された画面を見たPC担当が目標との差を判断し、「もっと明るく」など次の操作をデバイス担当へ指示します。</p>
         </div>
       </div>
 
       <div class="callout-box">
         <h3>センサが現実の明るさを数値化し、ネットワーク通信を通してWeb画面に可視化していたから協力プレイが成り立った</h3>
         <p>
-          ハードモードで星の蓋を閉めると、デバイス担当は箱の中の明るさを直接見ることができませんでした。それでも目標の明るさに調整できたのは、センサ・通信・可視化がリアルタイムにつながっていたからです。
+          ハードモードで星柄の蓋をはめると、デバイス担当は箱の中の明るさを直接見ることができませんでした。それでも目標の明るさに調整できたのは、センサ・通信・可視化がリアルタイムにつながっていたからです。
         </p>
       </div>
     </article>
