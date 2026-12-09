@@ -1,126 +1,117 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  const METER_MAX_LUX = 600;
+
+  const MISSION_TITLES = {
+    easy: [
+      "第1問：明るさを維持しよう",
+      "第2問：黒ボタンで確定しよう",
+      "第3問：自動消灯を体験しよう",
+      "第4問：狙った明るさで連打",
+      "第5問：高い明るさをキープ",
+      "第6問：3段階連続チャレンジ"
+    ],
+    hard: [
+      "第1問：声の指示で維持しよう",
+      "第2問：連携して黒ボタン3回",
+      "第3問：暗闇への変化を体験",
+      "第4問：ピンポイント確定",
+      "第5問：微調整でキープ",
+      "第6問：総動員3段階ミッション"
+    ]
+  };
+
+  const BUTTON_COLORS = ["青ボタン", "赤ボタン", "黄ボタン", "緑ボタン"];
+  const ROLE_LABELS = {
+    up: "明るさを上げる（+5% / +10%）",
+    down: "明るさを下げる（-5% / -10%）",
+    toggle_step: "変化幅の切替（5% ⇔ 10%）",
+    turn_off: "LED全消灯（0%）",
+    execute: "実行（現在の向き・幅で変更）",
+    toggle_dir: "向き反転（上げ ⇔ 下げ）",
+    invert_brightness: "明るさ反転（100% - 現在値）"
+  };
+
   const TYPE_LABELS = {
     hold: "維持ミッション",
     black: "黒ボタン確定ミッション",
     auto_off: "自動消灯ミッション",
-    steps_black: "複合（段階変化＋黒ボタン）",
-    steps_hold: "複合（段階変化＋維持）"
+    steps: "3段階連続ミッション"
   };
 
-  // DOM要素
   const mqttBadge = document.getElementById("mqtt-status-badge");
   const modeText = document.getElementById("current-mode-text");
   const elapsedText = document.getElementById("elapsed-time-text");
-  const ledOffBtn = document.getElementById("led-off-btn");
+  const gameLogBadge = document.getElementById("game-log-badge");
+  const resetBtn = document.getElementById("reset-game-btn");
   const startEasyBtn = document.getElementById("start-easy-btn");
   const startHardBtn = document.getElementById("start-hard-btn");
 
-  // ハードモード蓋カバー案内バナー
-  const hardCoverBanner = document.getElementById("hard-cover-banner");
-
-  // ヒント1・ヒント2要素
-  const toggleHint1Btn = document.getElementById("toggle-hint1-btn");
-  const closeHint1Btn = document.getElementById("close-hint1-btn");
-  const hint1Panel = document.getElementById("hint1-panel");
-  const hint1ModeLead = document.getElementById("hint1-mode-lead");
-  const hint1RolesList = document.getElementById("hint1-roles-list");
-  const hint1TipText = document.getElementById("hint1-tip-text");
-
-  const toggleHint2Btn = document.getElementById("toggle-hint2-btn");
-  const closeHint2Btn = document.getElementById("close-hint2-btn");
-  const hint2Panel = document.getElementById("hint2-panel");
-  const hint2ButtonName = document.getElementById("hint2-button-name");
-  const hint2EffectText = document.getElementById("hint2-effect-text");
-
-  // ミッション表示要素
+  const prevMissionTitle = document.getElementById("prev-mission-title");
+  const nextMissionTitle = document.getElementById("next-mission-title");
   const missionStepBadge = document.getElementById("mission-step-badge");
   const missionTypeBadge = document.getElementById("mission-type-badge");
-  const missionTimerBadge = document.getElementById("mission-timer-badge");
   const currentMissionTitle = document.getElementById("current-mission-title");
   const currentMissionInstruction = document.getElementById("current-mission-instruction");
-  const compositeStepsBox = document.getElementById("composite-steps-box");
   const progressLabelText = document.getElementById("progress-label-text");
   const progressValueText = document.getElementById("progress-value-text");
   const missionProgressFill = document.getElementById("mission-progress-fill");
 
-  // 照度・メーター要素
   const currentLuxValue = document.getElementById("current-lux-value");
   const rangeJudgeBadge = document.getElementById("range-judge-badge");
-  const targetRangeLabel = document.getElementById("target-range-label");
   const targetRangeValue = document.getElementById("target-range-value");
   const systemFeedbackText = document.getElementById("system-feedback-text");
+
   const meterTargetZone = document.getElementById("meter-target-zone");
   const meterCurrentMarker = document.getElementById("meter-current-marker");
   const meterMarkerTooltip = document.getElementById("meter-marker-tooltip");
-  const meterScale = document.getElementById("meter-scale");
 
-  // モーダル要素
   const resultModal = document.getElementById("result-modal");
+  const resultStatusTag = document.getElementById("result-status-tag");
+  const resultModalTitle = document.getElementById("result-modal-title");
+  const resultModalSubtitle = document.getElementById("result-modal-subtitle");
   const resultTotalTime = document.getElementById("result-total-time");
   const resultMissionTimesList = document.getElementById("result-mission-times-list");
+  const resultRolesArea = document.getElementById("result-roles-area");
+  const resultRolesList = document.getElementById("result-roles-list");
+  const resultLogSavedNote = document.getElementById("result-log-saved-note");
   const closeModalBtn = document.getElementById("close-modal-btn");
   const playAgainBtn = document.getElementById("play-again-btn");
+
+  const mockEnableBtn = document.getElementById("mock-enable-btn");
+  const mockLuxSlider = document.getElementById("mock-lux-slider");
+  const mockLuxLabel = document.getElementById("mock-lux-label");
+  const mockBlackBtn = document.getElementById("mock-black-btn");
 
   let mqttClient = null;
   let lastStatus = "idle";
   let resultModalShownForRun = false;
 
-  // ==========================================
-  // 1. ヒント1・ヒント2表示の切り替え
-  // ==========================================
-  function updateHint1Content(mode) {
-    if (mode === "hard") {
-      hint1ModeLead.textContent =
-        "【HARDモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
-      hint1RolesList.innerHTML = `
-        <li><strong>実行：</strong>現在の「向き」と「変化幅」で明るさを変える</li>
-        <li><strong>向き反転：</strong>変化する方向を「上げ(+)」と「下げ(-)」で切り替える（押しただけでは照度は変わりません）</li>
-        <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える（押しただけでは照度は変わりません）</li>
-        <li><strong>明るさ反転：</strong>明るさを「100% - 現在の明るさ」に反転させる（暗いときは一気に明るくなります）</li>
-      `;
-      hint1TipText.textContent =
-        "コツ：押しても照度が変わらないボタンが2つあります！それを押した後に「実行ボタン」を押して変化を確かめましょう。";
-    } else {
-      hint1ModeLead.textContent =
-        "【EASYモード】青・赤・黄・緑の4色ボタンには、以下の4つの効果がランダムに入っています（※黒ボタンは常に「目標達成の確定」です）。";
-      hint1RolesList.innerHTML = `
-        <li><strong>上げる：</strong>明るさを +5% または +10% 上げる</li>
-        <li><strong>下げる：</strong>明るさを -5% または -10% 下げる</li>
-        <li><strong>変化幅切替：</strong>1回あたりの変化量を「5%」と「10%」で切り替える（押しただけでは照度は変わりません）</li>
-        <li><strong>LED全消灯：</strong>明るさを一気に 0%（消灯）にする</li>
-      `;
-      hint1TipText.textContent =
-        "コツ：まずは1回ずつボタンを押し、「上がるボタン」「下がるボタン」「全消灯ボタン」を声に出して共有しましょう！";
+  let mockEnabled = false;
+  let mockState = {
+    status: "idle",
+    mode: "easy",
+    lux: 100,
+    missionIndex: 0,
+    holdElapsed: 0,
+    blackCount: 0,
+    subStepIndex: 0,
+    startTime: 0,
+    missionStartTime: 0,
+    missionTimes: []
+  };
+  let mockTimer = null;
+
+  function refreshLogBadge() {
+    if (!gameLogBadge || typeof IoTLogger === "undefined") {
+      return;
     }
+    const id = IoTLogger.getParticipantId() || "未登録";
+    const rec = IoTLogger.ensureLogRecord();
+    gameLogBadge.textContent = `ID: ${id} / 記録 ${rec.gameRuns.length}件`;
   }
 
-  toggleHint1Btn.addEventListener("click", () => {
-    const isHidden = hint1Panel.hidden;
-    hint1Panel.hidden = !isHidden;
-    toggleHint1Btn.setAttribute("aria-expanded", String(isHidden));
-  });
-
-  closeHint1Btn.addEventListener("click", () => {
-    hint1Panel.hidden = true;
-    toggleHint1Btn.setAttribute("aria-expanded", "false");
-  });
-
-  toggleHint2Btn.addEventListener("click", () => {
-    const isHidden = hint2Panel.hidden;
-    hint2Panel.hidden = !isHidden;
-    toggleHint2Btn.setAttribute("aria-expanded", String(isHidden));
-  });
-
-  closeHint2Btn.addEventListener("click", () => {
-    hint2Panel.hidden = true;
-    toggleHint2Btn.setAttribute("aria-expanded", "false");
-  });
-
-  // ==========================================
-  // 2. MQTT接続とコマンド送信
-  // ==========================================
   function setConnectionState(state, text) {
     mqttBadge.classList.remove("is-connecting", "is-connected", "is-disconnected");
     mqttBadge.classList.add(`is-${state}`);
@@ -142,11 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
       clientId,
       clean: true,
       connectTimeout: 8000,
-      reconnectPeriod: 2000
+      reconnectPeriod: 3000
     });
 
     mqttClient.on("connect", () => {
-      setConnectionState("connected", "ブローカー接続済（ラズパイ待機中）");
+      setConnectionState("connected", "接続完了（Raspberry Pi待機）");
       mqttClient.subscribe(IOT_APP_CONFIG.mqtt.topicSensor);
     });
 
@@ -163,9 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     mqttClient.on("message", (_topic, payloadBuffer) => {
+      if (mockEnabled) {
+        return;
+      }
       try {
         const data = JSON.parse(payloadBuffer.toString("utf-8"));
-        setConnectionState("connected", "接続完了（ラズパイ通信中）");
         renderGameState(data);
       } catch (err) {
         console.error("JSON解析エラー:", err);
@@ -174,19 +167,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function sendCommand(payloadObj) {
-    if (!mqttClient || !mqttClient.connected) {
-      alert("まだMQTTブローカーに接続できていません。数秒待ってからもう一度押してください。");
+    if (mockEnabled) {
+      handleMockCommand(payloadObj);
       return;
     }
+
+    if (!mqttClient || !mqttClient.connected) {
+      alert("まだMQTTブローカーに接続できていません。数秒待つか、実機なし動作確認ツールをお試しください。");
+      return;
+    }
+
     mqttClient.publish(
       IOT_APP_CONFIG.mqtt.topicCommand,
       JSON.stringify(payloadObj)
     );
   }
 
-  // ==========================================
-  // 3. 画面描画
-  // ==========================================
   function isInRange(lux, minLux, maxLux) {
     if (lux === null || lux === undefined || Number.isNaN(lux)) {
       return false;
@@ -213,22 +209,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return "--- 〜 --- lx";
   }
 
-  function updateLuxMeter(lux, minLux, maxLux, mode) {
-    const meterMax = mode === "hard" ? 600 : 1200;
-    const step = meterMax / 4;
-    meterScale.innerHTML = `
-      <span>0 lx</span>
-      <span>${step} lx</span>
-      <span>${step * 2} lx</span>
-      <span>${step * 3} lx</span>
-      <span>${meterMax} lx</span>
-    `;
-
+  function updateLuxMeter(lux, minLux, maxLux) {
     if (minLux !== null || maxLux !== null) {
       const effectiveMin = minLux !== null && minLux !== undefined ? Math.max(0, minLux) : 0;
-      const effectiveMax = maxLux !== null && maxLux !== undefined ? Math.min(meterMax, maxLux) : meterMax;
-      const leftPct = (effectiveMin / meterMax) * 100;
-      const widthPct = Math.max(2, ((effectiveMax - effectiveMin) / meterMax) * 100);
+      const effectiveMax = maxLux !== null && maxLux !== undefined ? Math.min(METER_MAX_LUX, maxLux) : METER_MAX_LUX;
+      const leftPct = (effectiveMin / METER_MAX_LUX) * 100;
+      const widthPct = Math.max(2, ((effectiveMax - effectiveMin) / METER_MAX_LUX) * 100);
       meterTargetZone.style.left = `${leftPct}%`;
       meterTargetZone.style.width = `${widthPct}%`;
     } else {
@@ -237,8 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (lux !== null && lux !== undefined) {
-      const clamped = Math.max(0, Math.min(meterMax, lux));
-      const posPct = (clamped / meterMax) * 100;
+      const clamped = Math.max(0, Math.min(METER_MAX_LUX, lux));
+      const posPct = (clamped / METER_MAX_LUX) * 100;
       meterCurrentMarker.style.left = `${posPct}%`;
       meterMarkerTooltip.textContent = `${lux.toFixed(1)} lx`;
     } else {
@@ -251,33 +237,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = data.status || "idle";
     const mode = data.mode;
     const lux = typeof data.lux === "number" ? data.lux : null;
+    const mIdx = typeof data.mission_index === "number" ? data.mission_index : 0;
     const totalMissions = data.total_missions || 6;
     const mission = data.mission || null;
 
     if (status === "playing" && lastStatus !== "playing") {
       resultModalShownForRun = false;
-      resultModal.hidden = true;
+      closeResultModal();
     }
     lastStatus = status;
 
-    updateHint1Content(mode);
-
-    // ヒント2：今押したボタンと効果を更新
-    if (data.last_pressed_button && data.last_pressed_effect) {
-      hint2ButtonName.textContent = data.last_pressed_button;
-      hint2EffectText.textContent = data.last_pressed_effect;
-    } else {
-      hint2ButtonName.textContent = "まだボタンが押されていません";
-      hint2EffectText.textContent = "---";
-    }
-
-    // ハードモード選択・プレイ中は蓋カバー案内バナーを表示
-    hardCoverBanner.hidden = mode !== "hard";
-
     if (mode === "easy") {
-      modeText.textContent = "イージー（EASY）";
+      modeText.textContent = "イージー";
     } else if (mode === "hard") {
-      modeText.textContent = "ハード（HARD）";
+      modeText.textContent = "ハード";
     } else {
       modeText.textContent = "未選択（待機中）";
     }
@@ -291,113 +264,101 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (status === "idle" || !mission) {
+      prevMissionTitle.textContent = "なし";
+      nextMissionTitle.textContent = "難易度を選択すると開始します";
       missionStepBadge.textContent = "STANDBY";
       missionTypeBadge.textContent = "待機中";
-      missionTimerBadge.hidden = true;
-      compositeStepsBox.hidden = true;
       currentMissionTitle.textContent = "難易度を選択してスタートしてください";
       currentMissionInstruction.textContent =
         "上の「イージーで開始」または「ハードで開始」を押すと、第1問が始まります。";
       progressLabelText.textContent = "達成条件の進捗";
       progressValueText.textContent = "待機中";
       missionProgressFill.style.width = "0%";
-      targetRangeLabel.textContent = "現在の目標範囲";
       targetRangeValue.textContent = "--- 〜 --- lx";
       rangeJudgeBadge.className = "range-judge is-waiting";
       rangeJudgeBadge.textContent = "ゲーム開始待ち";
-      updateLuxMeter(lux, null, null, mode);
+      updateLuxMeter(lux, null, null);
       return;
     }
+
+    const titleList = MISSION_TITLES[mode] || [];
+    prevMissionTitle.textContent =
+      mIdx > 0 ? titleList[mIdx - 1] || `第${mIdx}問` : "なし（最初の問題です）";
+    nextMissionTitle.textContent =
+      mIdx + 1 < totalMissions
+        ? titleList[mIdx + 1] || `第${mIdx + 2}問`
+        : "なし（これが最終問題です！）";
 
     missionStepBadge.textContent = `MISSION ${mission.id} / ${totalMissions}`;
     missionTypeBadge.textContent = TYPE_LABELS[mission.type] || "ミッション";
     currentMissionTitle.textContent = mission.title;
     currentMissionInstruction.textContent = mission.instruction;
 
-    if (typeof mission.remaining_sec === "number") {
-      missionTimerBadge.hidden = false;
-      missionTimerBadge.textContent = `残り ${mission.remaining_sec.toFixed(1)} 秒`;
-    } else {
-      missionTimerBadge.hidden = true;
+    let activeMin = mission.min_lux;
+    let activeMax = mission.max_lux;
+    if (mission.type === "steps" && Array.isArray(mission.steps)) {
+      const subIdx = Math.min(mission.sub_step_index || 0, mission.steps.length - 1);
+      const currentStep = mission.steps[subIdx];
+      activeMin = currentStep.min_lux;
+      activeMax = currentStep.max_lux;
     }
 
-    if (Array.isArray(mission.step_items) && mission.step_items.length > 0) {
-      compositeStepsBox.hidden = false;
-      compositeStepsBox.innerHTML = mission.step_items
-        .map((item) => {
-          if (item.done) {
-            return `<span class="step-chip is-done">✓ ${item.label}</span>`;
-          }
-          if (item.active) {
-            return `<span class="step-chip is-active">▶ ${item.label}</span>`;
-          }
-          return `<span class="step-chip">${item.label}</span>`;
-        })
-        .join("<span>→</span>");
-      targetRangeLabel.textContent = "今達成すべき目標範囲";
-    } else {
-      compositeStepsBox.hidden = true;
-      targetRangeLabel.textContent = "現在の目標範囲";
-    }
-
-    const activeMin = mission.min_lux;
-    const activeMax = mission.max_lux;
     targetRangeValue.textContent = formatRangeText(activeMin, activeMax);
-    updateLuxMeter(lux, activeMin, activeMax, mode);
+    updateLuxMeter(lux, activeMin, activeMax);
 
     if (isInRange(lux, activeMin, activeMax)) {
       rangeJudgeBadge.className = "range-judge is-in-range";
-      rangeJudgeBadge.textContent = "目標範囲内！";
+      rangeJudgeBadge.textContent = "✓ 目標範囲内！";
     } else {
       rangeJudgeBadge.className = "range-judge is-out-range";
       rangeJudgeBadge.textContent = "目標範囲へ調整しよう";
     }
 
-    const mType = mission.type;
-    if (mType === "hold") {
+    if (mission.type === "hold") {
       const reqSec = mission.hold_sec || 3.0;
       const curSec = Math.min(reqSec, mission.hold_elapsed || 0);
+      const pct = (curSec / reqSec) * 100;
       progressLabelText.textContent = "維持時間";
       progressValueText.textContent = `${curSec.toFixed(1)} / ${reqSec.toFixed(1)} 秒`;
-      missionProgressFill.style.width = `${(curSec / reqSec) * 100}%`;
-    } else if (mType === "black") {
+      missionProgressFill.style.width = `${pct}%`;
+    } else if (mission.type === "black") {
       const reqCnt = mission.required_count || 1;
       const curCnt = Math.min(reqCnt, mission.black_count || 0);
+      const pct = (curCnt / reqCnt) * 100;
       progressLabelText.textContent = "黒ボタン確定回数";
       progressValueText.textContent = `${curCnt} / ${reqCnt} 回`;
-      missionProgressFill.style.width = `${(curCnt / reqCnt) * 100}%`;
-    } else if (mType === "auto_off") {
+      missionProgressFill.style.width = `${pct}%`;
+    } else if (mission.type === "auto_off") {
       const inRange = isInRange(lux, activeMin, activeMax);
       progressLabelText.textContent = "自動消灯条件";
       progressValueText.textContent = inRange ? "到達！自動消灯中..." : "範囲到達待ち";
       missionProgressFill.style.width = inRange ? "100%" : "0%";
-    } else if (mType === "steps_black") {
-      const totalStages = mission.step_items ? mission.step_items.length : 3;
-      const doneStages = Math.min(totalStages - 1, mission.sub_step_index || 0);
-      const reqCnt = mission.required_count || 1;
-      const curCnt = Math.min(reqCnt, mission.black_count || 0);
-      progressLabelText.textContent = "複合ミッション進捗（ステップ＋黒ボタン）";
-      progressValueText.textContent = `ステップ ${doneStages}/${totalStages - 1} 完了 ｜ 黒ボタン ${curCnt}/${reqCnt} 回`;
-      const pct = ((doneStages + curCnt / reqCnt) / totalStages) * 100;
-      missionProgressFill.style.width = `${Math.min(100, pct)}%`;
-    } else if (mType === "steps_hold") {
-      const totalStages = mission.step_items ? mission.step_items.length : 3;
-      const doneStages = Math.min(totalStages - 1, mission.sub_step_index || 0);
-      const reqSec = mission.hold_sec || 2.0;
-      const curSec = Math.min(reqSec, mission.hold_elapsed || 0);
-      progressLabelText.textContent = "複合ミッション進捗（ステップ＋維持秒数）";
-      progressValueText.textContent = `ステップ ${doneStages}/${totalStages - 1} 完了 ｜ 維持 ${curSec.toFixed(1)}/${reqSec.toFixed(1)} 秒`;
-      const pct = ((doneStages + curSec / reqSec) / totalStages) * 100;
-      missionProgressFill.style.width = `${Math.min(100, pct)}%`;
+    } else if (mission.type === "steps" && Array.isArray(mission.steps)) {
+      const totalSteps = mission.steps.length;
+      const curStep = Math.min(totalSteps, mission.sub_step_index || 0);
+      const pct = (curStep / totalSteps) * 100;
+      progressLabelText.textContent = "連続ステップ進捗";
+      progressValueText.textContent = `${curStep} / ${totalSteps} 段階達成`;
+      missionProgressFill.style.width = `${pct}%`;
     }
 
-    if (status === "cleared" && !resultModalShownForRun) {
+    if ((status === "cleared" || status === "timeout") && !resultModalShownForRun) {
       resultModalShownForRun = true;
       openResultModal(data);
     }
   }
 
   function openResultModal(data) {
+    const isTimeout = data.status === "timeout";
+    const modeLabel = data.mode === "hard" ? "ハード" : "イージー";
+
+    resultStatusTag.textContent = isTimeout ? "TIME LIMIT" : "ALL MISSIONS CLEARED";
+    resultStatusTag.classList.toggle("is-timeout", isTimeout);
+    resultModalTitle.textContent = isTimeout ? "TIME UP" : "CLEAR!";
+    resultModalSubtitle.textContent = isTimeout
+      ? "制限時間に達しました。もう一度挑戦してみましょう！"
+      : "おめでとうございます！全6問のミッションを達成しました！";
+
     const totalSec = typeof data.total_elapsed === "number" ? data.total_elapsed : 0;
     resultTotalTime.textContent = `${totalSec.toFixed(2)} 秒`;
 
@@ -410,35 +371,235 @@ document.addEventListener("DOMContentLoaded", () => {
       resultMissionTimesList.appendChild(li);
     }
 
+    resultRolesList.innerHTML = "";
+    const roles = Array.isArray(data.button_roles) ? data.button_roles : [];
+    const roleDescriptions = [];
+    if (roles.length === 4) {
+      resultRolesArea.hidden = false;
+      roles.forEach((roleKey, idx) => {
+        const li = document.createElement("li");
+        const colorName = BUTTON_COLORS[idx] || `ボタン${idx + 1}`;
+        const roleName = ROLE_LABELS[roleKey] || roleKey;
+        const label = `${colorName}：${roleName}`;
+        li.textContent = label;
+        roleDescriptions.push(label);
+        resultRolesList.appendChild(li);
+      });
+    } else {
+      resultRolesArea.hidden = true;
+    }
+
+    // 学習ログへ自動保存
+    if (typeof IoTLogger !== "undefined") {
+      const rec = IoTLogger.recordGameRun({
+        mode: modeLabel,
+        role: modeLabel === "イージー" ? "1回目（イージー）" : "2回目（ハード）",
+        status: isTimeout ? "TIME UP" : "CLEAR",
+        totalElapsed: totalSec,
+        missionTimes: times,
+        buttonRoles: roleDescriptions
+      });
+      refreshLogBadge();
+      if (resultLogSavedNote) {
+        resultLogSavedNote.textContent = `✓ ID「${rec.participantId}」の学習ログに自動記録しました（計 ${rec.gameRuns.length} 回目）`;
+      }
+    }
+
     resultModal.hidden = false;
   }
 
-  // イベント登録
+  function closeResultModal() {
+    resultModal.hidden = true;
+  }
+
   startEasyBtn.addEventListener("click", () => {
-    hardCoverBanner.hidden = true;
     sendCommand({ action: "start", mode: "easy" });
   });
 
   startHardBtn.addEventListener("click", () => {
-    hardCoverBanner.hidden = false;
     sendCommand({ action: "start", mode: "hard" });
   });
 
-  ledOffBtn.addEventListener("click", () => {
-    hardCoverBanner.hidden = true;
-    sendCommand({ action: "led_off" });
+  resetBtn.addEventListener("click", () => {
+    sendCommand({ action: "reset" });
   });
 
   closeModalBtn.addEventListener("click", () => {
-    resultModal.hidden = true;
+    closeResultModal();
   });
 
   playAgainBtn.addEventListener("click", () => {
-    resultModal.hidden = true;
-    hardCoverBanner.hidden = true;
-    sendCommand({ action: "led_off" });
+    closeResultModal();
+    sendCommand({ action: "reset" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  // シミュレーター（そのまま維持）
+  const MOCK_MISSIONS = {
+    easy: [
+      { id: 1, type: "hold", title: "第1問：明るさを維持しよう", instruction: "150 〜 250 lx の範囲にして 3秒間 維持しよう", min_lux: 150, max_lux: 250, hold_sec: 3.0 },
+      { id: 2, type: "black", title: "第2問：黒ボタンで確定しよう", instruction: "300 〜 420 lx の範囲にして 黒ボタンを1回 押そう", min_lux: 300, max_lux: 420, required_count: 1 },
+      { id: 3, type: "auto_off", title: "第3問：自動消灯を体験しよう", instruction: "80 〜 140 lx の範囲にすると自動でLEDが消灯します", min_lux: 80, max_lux: 140 },
+      { id: 4, type: "black", title: "第4問：狙った明るさで連打", instruction: "220 〜 320 lx の範囲にして 黒ボタンを3回 押そう", min_lux: 220, max_lux: 320, required_count: 3 },
+      { id: 5, type: "hold", title: "第5問：高い明るさをキープ", instruction: "400 〜 520 lx の範囲にして 3秒間 維持しよう", min_lux: 400, max_lux: 520, hold_sec: 3.0 },
+      { id: 6, type: "steps", title: "第6問：3段階連続チャレンジ", instruction: "① 350 lx以上 → ② 120 lx以下 → ③ 250 lx以上 の順に達成しよう", steps: [{ min_lux: 350, max_lux: null }, { min_lux: null, max_lux: 120 }, { min_lux: 250, max_lux: null }] }
+    ],
+    hard: [
+      { id: 1, type: "hold", title: "第1問：声の指示で維持しよう", instruction: "220 〜 320 lx の範囲にして 3秒間 維持しよう", min_lux: 220, max_lux: 320, hold_sec: 3.0 },
+      { id: 2, type: "black", title: "第2問：連携して黒ボタン3回", instruction: "430 〜 530 lx の範囲にして 黒ボタンを3回 押そう", min_lux: 430, max_lux: 530, required_count: 3 },
+      { id: 3, type: "auto_off", title: "第3問：暗闇への変化を体験", instruction: "100 〜 180 lx の範囲にするとLEDが自動消灯します", min_lux: 100, max_lux: 180 },
+      { id: 4, type: "black", title: "第4問：ピンポイント確定", instruction: "330 〜 410 lx の範囲にして 黒ボタンを1回 押そう", min_lux: 330, max_lux: 410, required_count: 1 },
+      { id: 5, type: "hold", title: "第5問：微調整でキープ", instruction: "60 〜 130 lx の範囲にして 3秒間 維持しよう", min_lux: 60, max_lux: 130, hold_sec: 3.0 },
+      { id: 6, type: "steps", title: "第6問：総動員3段階ミッション", instruction: "① 400 lx以上 → ② 150 lx以下 → ③ 300 lx以上 の順に達成しよう", steps: [{ min_lux: 400, max_lux: null }, { min_lux: null, max_lux: 150 }, { min_lux: 300, max_lux: null }] }
+    ]
+  };
+
+  function advanceMockMission() {
+    const now = performance.now();
+    const sec = Number(((now - mockState.missionStartTime) / 1000).toFixed(2));
+    mockState.missionTimes.push(sec);
+    mockState.missionIndex += 1;
+    mockState.holdElapsed = 0;
+    mockState.blackCount = 0;
+    mockState.subStepIndex = 0;
+    mockState.missionStartTime = now;
+
+    if (mockState.missionIndex >= 6) {
+      mockState.status = "cleared";
+    }
+  }
+
+  function handleMockCommand(cmd) {
+    if (cmd.action === "start") {
+      const now = performance.now();
+      mockState = {
+        status: "playing",
+        mode: cmd.mode || "easy",
+        lux: Number(mockLuxSlider.value),
+        missionIndex: 0,
+        holdElapsed: 0,
+        blackCount: 0,
+        subStepIndex: 0,
+        startTime: now,
+        missionStartTime: now,
+        missionTimes: []
+      };
+    } else if (cmd.action === "reset") {
+      mockState.status = "idle";
+      mockState.mode = null;
+    }
+    emitMockPayload();
+  }
+
+  function emitMockPayload() {
+    if (!mockEnabled) {
+      return;
+    }
+
+    const now = performance.now();
+    const missions = MOCK_MISSIONS[mockState.mode] || [];
+    const m = missions[mockState.missionIndex] || null;
+    const lux = Number(mockLuxSlider.value);
+
+    if (mockState.status === "playing" && m) {
+      if (m.type === "hold") {
+        if (isInRange(lux, m.min_lux, m.max_lux)) {
+          mockState.holdElapsed = Number((mockState.holdElapsed + 0.2).toFixed(2));
+          if (mockState.holdElapsed >= m.hold_sec) {
+            advanceMockMission();
+          }
+        } else {
+          mockState.holdElapsed = 0;
+        }
+      } else if (m.type === "auto_off") {
+        if (isInRange(lux, m.min_lux, m.max_lux)) {
+          mockLuxSlider.value = "5";
+          mockLuxLabel.textContent = "5";
+          advanceMockMission();
+        }
+      } else if (m.type === "steps") {
+        const st = m.steps[mockState.subStepIndex];
+        if (st && isInRange(lux, st.min_lux, st.max_lux)) {
+          mockState.subStepIndex += 1;
+          if (mockState.subStepIndex >= m.steps.length) {
+            advanceMockMission();
+          }
+        }
+      }
+    }
+
+    const totalElapsed =
+      mockState.status === "idle"
+        ? 0
+        : Number(((now - mockState.startTime) / 1000).toFixed(2));
+
+    const curM = (MOCK_MISSIONS[mockState.mode] || [])[mockState.missionIndex] || null;
+
+    renderGameState({
+      status: mockState.status,
+      mode: mockState.mode,
+      lux: Number(mockLuxSlider.value),
+      mission_index: mockState.missionIndex,
+      total_missions: 6,
+      mission: curM
+        ? {
+            ...curM,
+            hold_elapsed: mockState.holdElapsed,
+            black_count: mockState.blackCount,
+            sub_step_index: mockState.subStepIndex
+          }
+        : null,
+      total_elapsed: totalElapsed,
+      mission_times: mockState.missionTimes,
+      feedback: mockState.status === "playing" ? "シミュレーション動作中" : "待機中",
+      button_roles:
+        mockState.status === "cleared"
+          ? mockState.mode === "hard"
+            ? ["execute", "toggle_dir", "toggle_step", "invert_brightness"]
+            : ["up", "down", "toggle_step", "turn_off"]
+          : []
+    });
+  }
+
+  mockEnableBtn.addEventListener("click", () => {
+    mockEnabled = !mockEnabled;
+    mockLuxSlider.disabled = !mockEnabled;
+    mockBlackBtn.disabled = !mockEnabled;
+
+    if (mockEnabled) {
+      mockEnableBtn.textContent = "シミュレーションモードOFF";
+      setConnectionState("connected", "シミュレーション動作中");
+      mockTimer = window.setInterval(emitMockPayload, 200);
+      emitMockPayload();
+    } else {
+      mockEnableBtn.textContent = "シミュレーションモードON";
+      if (mockTimer) {
+        window.clearInterval(mockTimer);
+      }
+      connectMqtt();
+    }
+  });
+
+  mockLuxSlider.addEventListener("input", () => {
+    mockLuxLabel.textContent = mockLuxSlider.value;
+    emitMockPayload();
+  });
+
+  mockBlackBtn.addEventListener("click", () => {
+    if (!mockEnabled || mockState.status !== "playing") {
+      return;
+    }
+    const m = (MOCK_MISSIONS[mockState.mode] || [])[mockState.missionIndex];
+    const lux = Number(mockLuxSlider.value);
+    if (m && m.type === "black" && isInRange(lux, m.min_lux, m.max_lux)) {
+      mockState.blackCount += 1;
+      if (mockState.blackCount >= m.required_count) {
+        advanceMockMission();
+      }
+      emitMockPayload();
+    }
+  });
+
+  refreshLogBadge();
   connectMqtt();
 });
