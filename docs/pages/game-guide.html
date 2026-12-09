@@ -40,7 +40,6 @@
       </div>
 
       <div class="slide-body-wrapper">
-        <!-- 左向き三角ボタン -->
         <button id="prev-slide-btn" class="triangle-nav-btn" type="button" aria-label="前のスライドへ">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="17,4 5,12 17,20" />
@@ -52,7 +51,7 @@
           <p class="slide-kicker">SLIDE 01 — OBJECTIVE</p>
           <h2>ゲームの目的</h2>
           <p class="slide-lead">
-            このゲームは、<strong>2人1組で協力して箱の中の明るさ（照度）を目標値に合わせる</strong>体験型ゲームです。
+            このゲームは、<strong class="em-mark">2人1組で協力して箱の中の明るさ（照度）を目標値に合わせる</strong>体験型ゲームです。
           </p>
 
           <div class="slide-vertical-blocks">
@@ -77,37 +76,30 @@
           <p class="slide-kicker">SLIDE 02 — DEVICE &amp; BLIND BOX</p>
           <h2>デバイスの構造とブラインドボックス</h2>
           <p class="slide-lead">
-            手元のデバイスは、白い筐体の左上にある<strong>星の柄のフタ</strong>を外すと、中に黒い<strong>ブラインドボックス</strong>（照度センサと白色LED）が入っています。
+            手元のデバイスは、白い筐体の左上にある<strong class="em-mark">星のマークがついた蓋</strong>を外すと、中に黒い<strong class="em-mark">ブラインドボックス</strong>（照度センサと白色LED）が入っています。
           </p>
 
           <div class="device-diagram-box">
             <svg width="560" height="250" viewBox="0 0 560 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IoTデバイスのボタン配置とブラインドボックスの図解">
-              <!-- 白い筐体本体 -->
               <rect x="24" y="24" width="270" height="202" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
-              <!-- 上部仕切り線 -->
               <line x1="24" y1="84" x2="294" y2="84" stroke="#334155" stroke-width="2.5"/>
               <line x1="158" y1="24" x2="158" y2="84" stroke="#334155" stroke-width="2.5"/>
 
-              <!-- 左上：星の柄のフタ＆中の黒いブラインドボックス -->
               <rect x="34" y="32" width="114" height="44" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
               <polygon points="91,39 95,48 105,49 97,55 99,65 91,60 83,65 85,55 77,49 87,48" fill="#ec4899"/>
 
-              <!-- 右上：赤・緑LED -->
               <circle cx="204" cy="54" r="7" fill="#dc2626" stroke="#334155" stroke-width="1.5"/>
               <circle cx="246" cy="54" r="7" fill="#16a34a" stroke="#334155" stroke-width="1.5"/>
 
-              <!-- 左下：4色ボタン（上：青、左：緑、右：赤、下：黄） -->
               <circle cx="104" cy="116" r="18" fill="#2563eb" stroke="#1e293b" stroke-width="3"/>
               <circle cx="62" cy="154" r="18" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
               <circle cx="146" cy="154" r="18" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
               <circle cx="104" cy="192" r="18" fill="#eab308" stroke="#1e293b" stroke-width="3"/>
 
-              <!-- 右下：黒ボタン -->
               <circle cx="234" cy="154" r="21" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
 
-              <!-- 引き出し線とラベル -->
               <line x1="148" y1="50" x2="318" y2="42" stroke="#385a70" stroke-width="2" stroke-dasharray="4 3"/>
-              <text x="326" y="40" fill="#1e293b" font-size="14" font-weight="800">星の柄のフタ（外すと黒いブラインドボックス）</text>
+              <text x="326" y="40" fill="#1e293b" font-size="14" font-weight="800">星のマークがついた蓋（中はブラインドボックス）</text>
               <text x="326" y="58" fill="#334155" font-size="13" font-weight="600">中に照度センサと白色LEDが入っています</text>
 
               <line x1="253" y1="54" x2="318" y2="96" stroke="#385a70" stroke-width="2" stroke-dasharray="4 3"/>
@@ -123,10 +115,10 @@
 
           <div class="mode-line-list">
             <div class="mode-line-item easy-line">
-              <strong>イージー（青）：</strong>星のフタを外して内部が見える状態で練習します。
+              <strong>イージー：</strong>星の蓋を外して内部が見える状態で練習します。
             </div>
             <div class="mode-line-item hard-line">
-              <strong>ハード（オレンジ）：</strong>星のフタを閉めて内部が見えない本番環境で挑戦します。
+              <strong>ハード：</strong>星のマークがついた蓋でセンサ部分を覆って挑戦します。
             </div>
           </div>
         </article>
@@ -194,7 +186,7 @@
             </div>
             <div class="color-button-item">
               <span class="btn-dot red" aria-hidden="true"></span>
-              <span>どのボタンにどの働きがあるかは、<strong>画面やラベルには表示されません</strong>。</span>
+              <span>どのボタンにどの働きがあるかは、<strong class="em-mark">画面やラベルには表示されません</strong>。</span>
             </div>
             <div class="color-button-item">
               <span class="btn-dot yellow" aria-hidden="true"></span>
@@ -202,7 +194,7 @@
             </div>
             <div class="color-button-item">
               <span class="btn-dot green" aria-hidden="true"></span>
-              <span>ボタンの割り当ては、<strong>ゲームを始めるたびにランダムで入れ替わります</strong>。</span>
+              <span>ボタンの割り当ては、<strong class="em-mark">ゲームを始めるたびにランダムで入れ替わります</strong>。</span>
             </div>
           </div>
         </article>
@@ -212,7 +204,7 @@
           <p class="slide-kicker">SLIDE 05 — BLACK BUTTON</p>
           <h2>黒ボタンのルール</h2>
           <p class="slide-lead">
-            右側の<strong>黒ボタン</strong>だけは、毎回同じ役割に固定されています。
+            右側の<strong class="em-mark">黒ボタン</strong>だけは、毎回同じ役割に固定されています。
           </p>
 
           <div class="slide-block">
@@ -223,12 +215,12 @@
           </div>
         </article>
 
-        <!-- スライド6（旧スライド7：横一列5ステップチャート） -->
+        <!-- スライド6 -->
         <article class="slide-panel">
           <p class="slide-kicker">SLIDE 06 — GAME FLOW</p>
           <h2>ゲームの流れと担当交代</h2>
           <p class="slide-lead">
-            1回目のプレイが終わったら、<strong>PC担当とデバイス担当を交代</strong>してもう一度挑戦します。
+            1回目のプレイが終わったら、<strong class="em-mark">PC担当とデバイス担当を交代</strong>してもう一度挑戦します。
           </p>
 
           <div class="horizontal-step-chart">
@@ -264,7 +256,6 @@
           </div>
         </article>
 
-        <!-- 右向き三角ボタン -->
         <button id="next-slide-btn" class="triangle-nav-btn" type="button" aria-label="次のスライドへ">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="7,4 19,12 7,20" />
