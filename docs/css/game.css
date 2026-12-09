@@ -5,7 +5,7 @@
 .game-main {
   width: min(calc(100% - 32px), var(--content-width));
   margin: 0 auto;
-  padding: 28px 0 80px;
+  padding: 24px 0 80px;
 }
 
 /* 上部ステータスバー */
@@ -15,8 +15,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 18px;
-  padding: 16px 22px;
+  margin-bottom: 16px;
+  padding: 14px 20px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-medium);
   background: var(--color-surface);
@@ -114,83 +114,88 @@
   background: #fee2e2;
 }
 
-/* 難易度選択カード（中央に白を広めに挟み、両端だけ淡く着色） */
+/* 難易度選択カード（コンパクト版） */
 .mode-select-card {
-  margin-bottom: 18px;
-  padding: 32px;
-  border: 1px solid rgba(82, 124, 150, 0.2);
+  margin-bottom: 16px;
+  padding: 18px 22px;
+  border: 1px solid rgba(82, 124, 150, 0.22);
   border-radius: var(--border-radius-large);
   background: linear-gradient(
     135deg,
-    var(--color-primary-light) 0%,
-    #ffffff 22%,
-    #ffffff 78%,
-    var(--color-secondary-light) 100%
+    var(--color-primary-light),
+    #f2f7fa 55%,
+    var(--color-secondary-light)
   );
   box-shadow: var(--shadow-card);
-  text-align: center;
+}
+
+.mode-select-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 12px;
+}
+
+.mode-select-header .section-label {
+  margin-bottom: 2px;
+  font-size: 0.78rem;
 }
 
 .mode-select-card h1 {
-  margin-bottom: 12px;
-  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  margin-bottom: 0;
+  font-size: 1.32rem;
 }
 
 .mode-lead {
-  max-width: 680px;
-  margin: 0 auto 24px;
-  color: var(--color-text-light);
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-size: 0.94rem;
 }
 
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  text-align: left;
+  gap: 14px;
 }
 
 .mode-option-card {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  padding: 24px 26px;
+  gap: 14px;
+  padding: 14px 18px;
   border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-medium);
   background: var(--color-surface);
-  box-shadow: 0 8px 20px rgba(82, 124, 150, 0.08);
+  box-shadow: 0 4px 12px rgba(82, 124, 150, 0.06);
 }
 
 .mode-option-card.hard-card {
-  background: #fffcf8;
+  background: #fcf9f5;
   border-color: var(--color-secondary);
 }
 
-.mode-tag {
-  display: inline-block;
-  align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  color: var(--color-primary-dark);
-  background: var(--color-primary-light);
-  font-size: 0.8rem;
-  font-weight: 800;
+.mode-option-body h2 {
+  margin-bottom: 2px;
+  font-size: 1.18rem;
 }
 
-.mode-tag.hard-tag {
+.hard-cap-note {
+  margin-bottom: 0;
   color: var(--color-warning);
-  background: var(--color-secondary-light);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.mode-option-card h2 {
-  margin-bottom: 10px;
-  font-size: 1.32rem;
-}
-
-.mode-option-card p {
-  margin-bottom: 20px;
-  color: var(--color-text-light);
-  font-size: 0.94rem;
+.mode-option-card .primary-button {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hard-btn {
@@ -201,65 +206,23 @@
   background: #9f6243;
 }
 
-/* ハードモード専用：蓋カバー案内バナー */
-.hard-cover-banner {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 18px;
-  padding: 16px 22px;
-  border: 2px solid var(--color-warning);
-  border-radius: var(--border-radius-medium);
-  background: #fff9f2;
-  box-shadow: 0 8px 22px rgba(185, 120, 86, 0.16);
-}
-
-.hard-cover-banner[hidden] {
-  display: none;
-}
-
-.hard-cover-icon {
-  display: grid;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: #ffffff;
-  background: var(--color-warning);
-  font-size: 1.4rem;
-  font-weight: 900;
-  place-items: center;
-}
-
-.hard-cover-text strong {
-  display: block;
-  margin-bottom: 3px;
-  color: #8c4a27;
-  font-size: 1.06rem;
-}
-
-.hard-cover-text p {
-  margin-bottom: 0;
-  color: var(--color-text);
-  font-size: 0.9rem;
-}
-
-/* ヒント1・ヒント2・LED全消灯バー（3ボタン均等横並び） */
+/* ヒント1・ヒント2・LED全消灯バー（難易度選択後の自動スクロール到着位置） */
 .utility-actions-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  scroll-margin-top: 76px;
 }
 
 .hint-button {
-  padding: 12px 16px;
+  padding: 11px 14px;
   border: 2px solid var(--color-warning);
   border-radius: var(--border-radius-medium);
   color: var(--color-warning);
   background: var(--color-secondary-light);
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -282,13 +245,13 @@
 }
 
 .led-off-button {
-  padding: 12px 16px;
+  padding: 11px 14px;
   border: 2px solid #64748b;
   border-radius: var(--border-radius-medium);
   color: #334155;
   background: #f1f5f9;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -300,10 +263,53 @@
   background: #334155;
 }
 
+/* ハードモード専用：蓋カバー案内バナー */
+.hard-cover-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 12px 18px;
+  border: 2px solid var(--color-warning);
+  border-radius: var(--border-radius-medium);
+  background: #fff9f2;
+  box-shadow: 0 6px 18px rgba(185, 120, 86, 0.14);
+}
+
+.hard-cover-banner[hidden] {
+  display: none;
+}
+
+.hard-cover-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #ffffff;
+  background: var(--color-warning);
+  font-size: 1.25rem;
+  font-weight: 900;
+  place-items: center;
+}
+
+.hard-cover-text strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #8c4a27;
+  font-size: 1rem;
+}
+
+.hard-cover-text p {
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-size: 0.88rem;
+}
+
 /* ヒント1・ヒント2パネル */
 .hint-panel {
-  margin-bottom: 18px;
-  padding: 18px 22px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
   border: 2px solid var(--color-secondary);
   border-radius: var(--border-radius-medium);
   background: #ffffff;
@@ -322,9 +328,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--color-warning);
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .hint2-panel .hint-panel-header {
@@ -343,8 +349,8 @@
 }
 
 .hint-mode-lead {
-  margin-bottom: 12px;
-  font-size: 0.92rem;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
   color: var(--color-text);
 }
 
@@ -352,14 +358,14 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px 14px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .hint-roles-list li {
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 8px;
   border: 1px solid var(--color-border);
   background: var(--color-background);
@@ -367,11 +373,11 @@
 
 .hint-tip-text {
   margin-bottom: 0;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 8px;
   background: var(--color-secondary-light);
   color: var(--color-warning);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
@@ -382,7 +388,7 @@
 }
 
 .hint2-item {
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: var(--border-radius-small);
   border: 1px solid var(--color-border);
   background: var(--color-background);
@@ -390,34 +396,30 @@
 
 .hint2-label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   color: var(--color-text-light);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .hint2-value {
   color: var(--color-primary-dark);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 
 /* ==========================================
-   ゲームプレイダッシュボード（自動スクロール先）
+   ゲームプレイダッシュボード
    ========================================== */
-.game-dashboard {
-  scroll-margin-top: 16px;
-}
-
 .mission-board {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .mission-current {
-  padding: 24px 28px;
+  padding: 20px 24px;
   border: 3px solid var(--color-primary-dark);
   border-radius: var(--border-radius-large);
   background: var(--color-surface);
-  box-shadow: 0 14px 32px rgba(82, 124, 150, 0.14);
+  box-shadow: 0 12px 28px rgba(82, 124, 150, 0.12);
 }
 
 .mission-current-header {
@@ -425,35 +427,35 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .mission-number-badge {
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   color: var(--color-surface);
   background: var(--color-primary-dark);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
 
 .mission-type-badge {
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
   color: var(--color-warning);
   background: var(--color-secondary-light);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
 }
 
 .mission-timer-badge {
   margin-left: auto;
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
   color: #b91c1c;
   background: #fee2e2;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -463,16 +465,16 @@
 }
 
 .current-mission-title {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #1e293b;
-  font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+  font-size: clamp(1.32rem, 2.6vw, 1.75rem);
   font-weight: 800;
 }
 
 .current-mission-instruction {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: var(--color-text);
-  font-size: 1.1rem;
+  font-size: 1.04rem;
   font-weight: 700;
 }
 
@@ -481,7 +483,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .composite-steps-box[hidden] {
@@ -489,12 +491,12 @@
 }
 
 .step-chip {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 8px;
   border: 1px solid var(--color-border);
   background: var(--color-background);
   color: var(--color-text-light);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
@@ -512,7 +514,7 @@
 }
 
 .mission-progress-box {
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-radius: var(--border-radius-medium);
   background: var(--color-background);
 }
@@ -523,18 +525,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
-  font-size: 0.92rem;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
 }
 
 .mission-progress-header strong {
   color: var(--color-primary-dark);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
-  height: 12px;
+  height: 11px;
   border-radius: 999px;
   background: #dce4e9;
   overflow: hidden;
@@ -551,13 +553,13 @@
 .sensor-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 .lux-readout-card,
 .target-range-card {
-  padding: 20px 24px;
+  padding: 18px 22px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-large);
   background: var(--color-surface);
@@ -566,9 +568,9 @@
 
 .card-sub-label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--color-text-light);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
@@ -576,9 +578,9 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #1e293b;
-  font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -586,7 +588,7 @@
 
 .lux-unit {
   color: var(--color-text-light);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
@@ -595,7 +597,7 @@
   margin-bottom: 0;
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
@@ -615,26 +617,26 @@
 }
 
 .target-range-text {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--color-primary-dark);
-  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
   font-weight: 800;
   line-height: 1.2;
 }
 
 .feedback-line {
   margin-bottom: 0;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: var(--border-radius-small);
   background: var(--color-background);
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 /* 照度メーター */
 .meter-card {
   margin-bottom: 24px;
-  padding: 22px 26px;
+  padding: 18px 24px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-large);
   background: var(--color-surface);
@@ -645,14 +647,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   gap: 12px;
 }
 
 .meter-legend {
   display: flex;
   gap: 16px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
@@ -665,12 +667,12 @@
 }
 
 .lux-meter-wrapper {
-  padding-top: 8px;
+  padding-top: 6px;
 }
 
 .lux-meter-bar {
   position: relative;
-  height: 26px;
+  height: 24px;
   border-radius: 999px;
   background: linear-gradient(90deg, #cbd5e1 0%, #e2e8f0 50%, #fef3c7 100%);
   border: 1px solid var(--color-border);
@@ -701,13 +703,13 @@
 
 .marker-tooltip {
   position: absolute;
-  bottom: 28px;
+  bottom: 26px;
   left: 50%;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 6px;
   color: #ffffff;
   background: var(--color-primary-dark);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -716,9 +718,9 @@
 .meter-scale {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--color-text-light);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -839,8 +841,13 @@
     grid-template-columns: 1fr;
   }
 
+  .mode-option-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .mission-current {
-    padding: 22px 20px;
+    padding: 18px 18px;
   }
 
   .hard-cover-banner {
