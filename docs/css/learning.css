@@ -1,6 +1,5 @@
 /* ==========================================
    下層ページ・学習コンテンツ共通スタイル
-   ※ 元の丸角白カード（.learning-card）とグラデーションバナー（.page-banner）をベースに統一
    ========================================== */
 
 /* 学習進行ステップバー */
@@ -42,24 +41,19 @@
   padding: 40px 0 84px;
 }
 
-/* ページ上部タイトルバナー（グラデーション丸角四角） */
+/* ページ上部タイトルバナー（左端：青 → 中央：白 → 右端：ベージュ） */
 .page-banner {
   margin-bottom: 30px;
   padding: 38px 36px;
-  border: 1px solid rgba(82, 124, 150, 0.16);
+  border: 1px solid rgba(82, 124, 150, 0.18);
   border-radius: var(--border-radius-large);
-  background:
-    radial-gradient(
-      circle at 90% 20%,
-      rgba(227, 210, 192, 0.78) 0,
-      rgba(227, 210, 192, 0) 35%
-    ),
-    linear-gradient(
-      135deg,
-      var(--color-primary-light),
-      #eef5f8 60%,
-      var(--color-secondary-light)
-    );
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    var(--color-surface) 28%,
+    var(--color-surface) 72%,
+    var(--color-secondary-light) 100%
+  );
   box-shadow: var(--shadow-card);
 }
 
@@ -81,7 +75,7 @@
   font-size: 1.04rem;
 }
 
-/* 学習コンテンツカード（元の丸角白四角ベース） */
+/* 学習コンテンツカード */
 .learning-card {
   margin-bottom: 26px;
   padding: 34px 36px;
@@ -132,7 +126,7 @@
   margin-bottom: 0;
 }
 
-/* 縦並び番号リスト（02 ネットワークにつながる3つの意味・04 メリット） */
+/* 縦並び番号リスト（basics.html 02・04） */
 .vertical-numbered-list {
   display: grid;
   gap: 16px;
@@ -176,7 +170,7 @@
   font-size: 1rem;
 }
 
-/* 03 身近なIoTの例（2×2グリッド：上に見出し、中央に正方形画像、下に説明） */
+/* 身近なIoTの例（2×2グリッド） */
 .example-grid-2x2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -229,7 +223,7 @@
   line-height: 1.75;
 }
 
-/* 縦リスト項目（mechanism.html 02 / reflection.html 02・03） */
+/* 縦リスト項目 */
 .vertical-detail-list {
   display: grid;
   gap: 16px;
@@ -256,74 +250,148 @@
   font-size: 1rem;
 }
 
-/* IoTの情報の循環 8ステップ縦フロー（mechanism.html と reflection.html で統一） */
-.cycle-step-list {
-  display: grid;
-  gap: 10px;
-  margin: 22px 0 8px;
+/* ==========================================
+   1枚目画像（mechanism.html）：IoTの情報の循環 7段階図
+   ========================================== */
+.iot-cycle-diagram {
+  margin-top: 22px;
+  padding: 26px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
 }
 
-.cycle-step-row {
+.cycle-diagram-bar {
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #d9dadb;
+  color: #16597c;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.cycle-diagram-rows {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  padding-left: 10px;
+}
+
+.cycle-diagram-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.cycle-blue-box {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 14px 20px;
-  border: 1px solid rgba(82, 124, 150, 0.28);
-  border-radius: var(--border-radius-medium);
-  background: var(--color-primary-light);
-}
-
-.cycle-step-row.is-physical {
-  border-color: var(--color-secondary);
-  background: var(--color-secondary-light);
-}
-
-.cycle-step-row.is-highlight {
-  border-color: var(--color-primary-dark);
-  background: #dceaf2;
-}
-
-.cycle-step-pill {
-  display: inline-block;
-  min-width: 76px;
-  padding: 5px 12px;
-  border-radius: 999px;
+  justify-content: center;
+  min-height: 64px;
+  padding: 12px 14px;
+  background: #16597c;
   color: #ffffff;
-  background: var(--color-primary-dark);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.cycle-blue-box span {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cycle-num-badge {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #16597c;
+  color: #ffffff;
   font-size: 0.84rem;
   font-weight: 800;
-  text-align: center;
-  flex-shrink: 0;
 }
 
-.cycle-step-row.is-physical .cycle-step-pill {
-  background: var(--color-warning);
-}
-
-.cycle-step-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-}
-
-.cycle-step-content strong {
+.cycle-right-desc {
+  margin: 0;
   color: var(--color-text);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
 }
 
-.cycle-step-content span {
+/* ==========================================
+   2枚目画像（reflection.html）：左右対比＋縦区切り線
+   ========================================== */
+.reflection-cycle-grid {
+  display: grid;
+  grid-template-columns: 220px 2px 1fr;
+  column-gap: 24px;
+  margin-top: 22px;
+  padding: 26px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.reflection-col-header-left {
+  grid-column: 1;
+  margin-bottom: 20px;
+}
+
+.reflection-col-header-right {
+  grid-column: 3;
+  margin-bottom: 20px;
+}
+
+.reflection-divider-line {
+  grid-column: 2;
+  grid-row: 2 / span 7;
+  width: 2px;
+  background: #16597c;
+}
+
+.reflection-left-cell {
+  grid-column: 1;
+  margin-bottom: 18px;
+  padding-left: 10px;
+}
+
+.reflection-right-cell {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.reflection-left-cell:last-of-type,
+.reflection-right-cell:last-of-type {
+  margin-bottom: 0;
+}
+
+.reflection-right-cell strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--color-text);
+  font-size: 1.02rem;
+}
+
+.reflection-right-cell p {
+  margin: 0;
   color: var(--color-text-light);
-  font-size: 0.96rem;
-}
-
-.cycle-arrow-divider {
-  text-align: center;
-  color: var(--color-primary-dark);
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 /* ポイントまとめボックス */
@@ -382,7 +450,7 @@
   background: #eef5f8;
 }
 
-/* アンケート・クイズ用ベースカード（元のデザインへ復元） */
+/* アンケート・クイズ用ベースカード */
 .placeholder-card {
   margin-bottom: 26px;
   padding: 42px 34px;
@@ -419,7 +487,7 @@
   margin-bottom: 24px;
 }
 
-/* 参加者ID登録カード（quiz-before.html 最上部） */
+/* 参加者ID登録カード */
 .participant-id-card {
   margin-bottom: 26px;
   padding: 30px 34px;
@@ -457,7 +525,7 @@
 }
 
 .id-text-input {
-  min-width: 220px;
+  min-width: 240px;
   padding: 10px 14px;
   border: 2px solid var(--color-primary);
   border-radius: var(--border-radius-small);
@@ -500,7 +568,7 @@
 }
 
 /* ==========================================
-   ゲーム説明スライド（game-guide.html：白カード外枠＋6枚中身維持）
+   ゲーム説明スライド（game-guide.html）
    ========================================== */
 .slide-stage {
   margin-bottom: 26px;
@@ -632,11 +700,12 @@
 
 .device-diagram-box {
   margin-bottom: 16px;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-medium);
-  background: var(--color-background);
+  background: #ffffff;
   overflow-x: auto;
+  text-align: center;
 }
 
 .mode-line-list {
@@ -678,8 +747,8 @@
 .role-icon-box {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   border-radius: var(--border-radius-medium);
   background: var(--color-surface);
@@ -697,7 +766,7 @@
 }
 
 .role-text-box.device-role h3 {
-  color: var(--color-warning);
+  color: #e86c2c;
 }
 
 .role-text-box ul {
@@ -727,10 +796,10 @@
   flex-shrink: 0;
 }
 
-.btn-dot.blue { background: #2563eb; }
-.btn-dot.red { background: #dc2626; }
+.btn-dot.blue { background: #0070c0; }
+.btn-dot.red { background: #ff0000; }
 .btn-dot.yellow { background: #eab308; }
-.btn-dot.green { background: #16a34a; }
+.btn-dot.green { background: #65a30d; }
 
 .horizontal-step-chart {
   display: grid;
@@ -836,8 +905,29 @@
   }
 
   .page-banner,
-  .learning-card {
-    padding: 24px 18px;
+  .learning-card,
+  .iot-cycle-diagram,
+  .reflection-cycle-grid {
+    padding: 22px 18px;
+  }
+
+  .cycle-diagram-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reflection-cycle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reflection-col-header-right,
+  .reflection-divider-line {
+    display: none;
+  }
+
+  .reflection-left-cell,
+  .reflection-right-cell {
+    grid-column: 1;
   }
 
   .example-grid-2x2,
