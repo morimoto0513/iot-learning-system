@@ -28,7 +28,25 @@
     <section class="page-banner">
       <p class="section-label">POST-SURVEY</p>
       <h1>事後アンケート案内</h1>
-      <p>すべての学習と体験お疲れさまでした。最後に事後アンケートへの回答をお願いします。</p>
+      <p>すべての学習と体験お疲れさまでした。最後に学習ログの保存と事後アンケートへの回答をお願いします。</p>
+    </section>
+
+    <!-- 学習ログ（1209_5ISATOU.csv）ダウンロードカード -->
+    <section class="participant-id-card" aria-label="学習ログの保存">
+      <h2><span class="heading-badge">LOG</span>学習ログファイルの保存（CSV）</h2>
+      <p>
+        クイズ1・協力型IoTゲーム・クイズ2の記録をまとめた個人用ファイル（<strong id="download-filename-label">1209_GUEST.csv</strong>）をダウンロードして提出してください。
+      </p>
+
+      <div class="id-preview-banner">
+        <div>
+          <span>現在の参加者ID：</span>
+          <span id="post-participant-id" class="id-preview-code">未登録</span>
+        </div>
+        <button id="download-log-csv-btn" class="primary-button" type="button">
+          学習ログ（CSV）をダウンロード
+        </button>
+      </div>
     </section>
 
     <section class="placeholder-card">
@@ -61,16 +79,31 @@
   </footer>
 
   <script src="../js/config.js"></script>
+  <script src="../js/logger.js"></script>
   <script>
     "use strict";
-    document.getElementById("open-post-survey-btn").addEventListener("click", () => {
-      const url = typeof IOT_APP_CONFIG !== "undefined" ? IOT_APP_CONFIG.surveys.postSurveyUrl : "";
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else {
-        document.getElementById("post-survey-notice").textContent =
-          "※ アンケートURLは準備中です（docs/js/config.js で設定できます）。";
-      }
+    document.addEventListener("DOMContentLoaded", () => {
+      const idEl = document.getElementById("post-participant-id");
+      const fileLabelEl = document.getElementById("download-filename-label");
+      const downloadBtn = document.getElementById("download-log-csv-btn");
+
+      const currentId = IoTLogger.getParticipantId() || `${IoTLogger.getTodayPrefix()}_GUEST`;
+      idEl.textContent = currentId;
+      fileLabelEl.textContent = `${currentId}.csv`;
+
+      downloadBtn.addEventListener("click", () => {
+        IoTLogger.downloadCsv(currentId);
+      });
+
+      document.getElementById("open-post-survey-btn").addEventListener("click", () => {
+        const url = typeof IOT_APP_CONFIG !== "undefined" ? IOT_APP_CONFIG.surveys.postSurveyUrl : "";
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        } else {
+          document.getElementById("post-survey-notice").textContent =
+            "※ アンケートURLは準備中です（docs/js/config.js で設定できます）。";
+        }
+      });
     });
   </script>
 </body>
