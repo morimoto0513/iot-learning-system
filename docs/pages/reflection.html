@@ -33,78 +33,82 @@
       </p>
     </section>
 
-    <!-- 01 ゲームの裏側で起きていたIoTの循環（縦シェブロンステップバー） -->
-    <section class="content-section">
-      <div class="section-heading-row">
-        <span class="heading-circle">01</span>
-        <h2>ゲームの裏側で起きていたIoTの循環</h2>
-      </div>
+    <!-- 01 ゲームの裏側で起きていたIoTの循環（mechanism.html の 8ステップと1対1対応） -->
+    <article class="learning-card">
+      <h2><span class="heading-badge">01</span>ゲームの裏側で起きていたIoTの循環</h2>
       <p>
-        ゲーム中、デバイス担当がボタンを押し、PC担当が画面を見て次の指示を出すたびに、システム全体では次の<strong>8つのステップが何度も循環</strong>していました。
+        「STEP 3：IoTを構成する要素」で学んだ<strong class="em-mark">8つの情報の循環</strong>は、さきほどのゲームの中でそれぞれ次の部品と操作に対応していました。
       </p>
 
-      <div class="chevron-flow-list" aria-label="ゲーム中の情報の流れ">
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 1</span>
-          <div class="chevron-step-inner">
-            <strong>ボタン操作（入力操作）</strong>
-            <span>デバイス担当が筐体のボタンを押す</span>
+      <div class="cycle-step-list" aria-label="ゲーム体験とIoTの情報の循環の対応">
+        <div class="cycle-step-row is-physical">
+          <span class="cycle-step-pill">STEP 1</span>
+          <div class="cycle-step-content">
+            <strong>現実世界（物理環境） → ブラインドボックス内の明るさ</strong>
+            <span>フタを閉めると外から直接見えない空間の光の強さ</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 2</span>
-          <div class="chevron-step-inner">
-            <strong>LED変化（機器制御）</strong>
-            <span>白色LEDの光度が変わる</span>
+        <div class="cycle-step-row is-highlight">
+          <span class="cycle-step-pill">STEP 2</span>
+          <div class="cycle-step-content">
+            <strong>センサ（情報取得） → 照度センサ（VEML7700）</strong>
+            <span>ボックス内の明るさを測り、lx（ルクス）という数値データに変換</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 3</span>
-          <div class="chevron-step-inner">
-            <strong>照度変化（物理変化）</strong>
-            <span>ブラインドボックス内の明るさが変わる</span>
+        <div class="cycle-step-row">
+          <span class="cycle-step-pill">STEP 3</span>
+          <div class="cycle-step-content">
+            <strong>コンピュータ（データ処理） → Raspberry Pi</strong>
+            <span>センサの値を読み取り、目標範囲の判定やLEDの制御を実行</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 4</span>
-          <div class="chevron-step-inner">
-            <strong>センサ取得（情報取得）</strong>
-            <span>照度センサ（VEML7700）が明るさを数値（lx）で測定する</span>
+        <div class="cycle-step-row">
+          <span class="cycle-step-pill">STEP 4</span>
+          <div class="cycle-step-content">
+            <strong>ネットワーク（データ送信） → Wi-Fi・MQTT通信</strong>
+            <span>測定した照度データやゲームの進行状況をリアルタイムでPCへ送信</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 5</span>
-          <div class="chevron-step-inner">
-            <strong>Raspberry Pi（データ処理）</strong>
-            <span>センサの数値読み取りと目標範囲の判定を行う</span>
+        <div class="cycle-step-row is-highlight">
+          <span class="cycle-step-pill">STEP 5</span>
+          <div class="cycle-step-content">
+            <strong>可視化（画面表示） → PCのWeb画面（照度数値・照度メーター）</strong>
+            <span>送られてきた数値を画面に表示し、目標範囲との差をひと目で把握</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 6</span>
-          <div class="chevron-step-inner">
-            <strong>通信（データ送信）</strong>
-            <span>ネットワーク経由で測定データをPCへ送信する</span>
+        <div class="cycle-step-row">
+          <span class="cycle-step-pill">STEP 6</span>
+          <div class="cycle-step-content">
+            <strong>人の判断（意思決定） → PC担当の判断と声掛け</strong>
+            <span>画面を見たPC担当が状況を判断し、「もっと明るく」など言葉で指示</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 7</span>
-          <div class="chevron-step-inner">
-            <strong>Web表示（可視化）</strong>
-            <span>PC画面の数値と照度メーターをリアルタイムに更新する</span>
+        <div class="cycle-step-row">
+          <span class="cycle-step-pill">STEP 7</span>
+          <div class="cycle-step-content">
+            <strong>機器の操作（制御入力） → デバイス担当のボタン操作</strong>
+            <span>指示を聞いたデバイス担当が、4色ボタンや黒ボタンを押して操作を入力</span>
           </div>
         </div>
+        <div class="cycle-arrow-divider" aria-hidden="true">▼</div>
 
-        <div class="chevron-step-bar">
-          <span class="chevron-step-label">STEP 8</span>
-          <div class="chevron-step-inner">
-            <strong>判断・指示（意思決定）</strong>
-            <span>PC担当が画面を見てデバイス担当へ次の操作を指示する</span>
+        <div class="cycle-step-row is-physical">
+          <span class="cycle-step-pill">STEP 8</span>
+          <div class="cycle-step-content">
+            <strong>現実世界が変化（出力動作） → 白色LEDの明るさ変化</strong>
+            <span>ボタン操作に応じて白色LEDの光度が変わり、ボックス内の明るさが変化</span>
           </div>
         </div>
       </div>
@@ -112,53 +116,59 @@
       <div class="callout-box">
         <h3>センサが現実の明るさを数値化し、ネットワーク通信を通してWeb画面に可視化していたから協力プレイが成り立った</h3>
         <p>
-          ハードモードで星のフタを閉めると、デバイス担当は箱の中の明るさを直接見ることができませんでした。それでも目標の明るさに調整できたのは、センサ・通信・可視化がリアルタイムにつながっていたからです。
+          ハードモードで星の蓋を閉めると、デバイス担当は箱の中の明るさを直接見ることができませんでした。それでも目標の明るさに調整できたのは、センサ・通信・可視化がリアルタイムにつながっていたからです。
         </p>
       </div>
-    </section>
+    </article>
 
-    <!-- 02 自動制御の仕組み（横並びなし・縦構成） -->
-    <section class="content-section section-tint-beige">
-      <div class="section-heading-row">
-        <span class="heading-circle">02</span>
-        <h2>システムによる「自動制御」の仕組み</h2>
+    <!-- 02 システムによる「自動制御」の仕組み -->
+    <article class="learning-card beige-card">
+      <h2><span class="heading-badge">02</span>システムによる「自動制御」の仕組み</h2>
+      <p>
+        ミッションの中には、黒ボタンを押さなくても<strong class="em-mark">目標の照度範囲に入った瞬間に白色LEDが自動で消灯する問題（第3問）</strong>がありました。このようにIoTには人が操作する仕組みと、システムが自動で判断して動かす仕組みの2種類があります。
+      </p>
+
+      <div class="vertical-detail-list">
+        <div class="vertical-detail-box">
+          <h3>人が判断して操作するIoT</h3>
+          <p>
+            Web画面に表示された照度を見て、人間が「もう少し明るくしよう」と判断し、ボタンを押してLEDを操作する仕組みです。
+          </p>
+        </div>
+
+        <div class="vertical-detail-box">
+          <h3>システムが自動で制御するIoT</h3>
+          <p>
+            センサの値が一定の条件を満たしたときに、Raspberry Piのプログラムが自動でLEDを消灯する仕組みです。「暗くなったら自動で街灯がつく」「室温が上がったら自動で冷房がつく」といった身近なIoTも同じ仕組みで動いています。
+          </p>
+        </div>
       </div>
-      <p>
-        ミッションの中には、黒ボタンを押さなくても<strong>目標の照度範囲に入った瞬間に白色LEDが自動で消灯する問題（第3問）</strong>がありました。このようにIoTには人が操作する仕組みと、システムが自動で判断して動かす仕組みの2種類があります。
-      </p>
-
-      <h3 class="sub-heading">人が判断して操作するIoT</h3>
-      <p>
-        Web画面に表示された照度を見て、人間が「もう少し明るくしよう」と判断し、ボタンを押してLEDを操作する仕組みです。
-      </p>
-
-      <h3 class="sub-heading">システムが自動で制御するIoT</h3>
-      <p>
-        センサの値が一定の条件を満たしたときに、Raspberry Piのプログラムが自動でLEDを消灯する仕組みです。「暗くなったら自動で街灯がつく」「室温が上がったら自動で冷房がつく」といった身近なIoTも同じ仕組みで動いています。
-      </p>
-    </section>
+    </article>
 
     <!-- 03 データを届ける通信の仕組み（MQTT） -->
-    <section class="content-section section-tint-blue">
-      <div class="section-heading-row">
-        <span class="heading-circle">03</span>
-        <h2>データを届ける通信の仕組み（MQTT）</h2>
+    <article class="learning-card blue-card">
+      <h2><span class="heading-badge">03</span>データを届ける通信の仕組み（MQTT）</h2>
+      <p>
+        この教材では、Raspberry Piで測った照度データをPCのWeb画面へリアルタイムに届けるために、<strong class="em-mark">MQTT</strong>というIoT向けの通信方式を使っています。
+      </p>
+
+      <div class="vertical-detail-list">
+        <div class="vertical-detail-box">
+          <h3>MQTTと中継役（ブローカー）の仕組み</h3>
+          <p>
+            MQTTは通信のデータ量が非常に小さく軽量なため、センサの値を1秒間に何度も送るようなIoT機器に向いています。データを送る側（Raspberry Pi）と受け取る側（PC）の間に<strong class="em-mark">ブローカー</strong>と呼ばれる中継役を置くことで、素早くデータをやり取りできます。
+          </p>
+        </div>
+
+        <div class="vertical-detail-box">
+          <h3>Webブラウザとの連携（WebSocket）</h3>
+          <p>
+            今回のWeb画面では、ブラウザからリアルタイム通信を行う技術（WebSocket）とMQTTを組み合わせることで、画面を再読み込みしなくても照度メーターがなめらかに動くようになっています。
+          </p>
+        </div>
       </div>
-      <p>
-        この教材では、Raspberry Piで測った照度データをPCのWeb画面へリアルタイムに届けるために、<strong>MQTT</strong>というIoT向けの通信方式を使っています。
-      </p>
 
-      <h3 class="sub-heading">MQTTと中継役（ブローカー）の仕組み</h3>
-      <p>
-        MQTTは通信のデータ量が非常に小さく軽量なため、センサの値を1秒間に何度も送るようなIoT機器に向いています。データを送る側（Raspberry Pi）と受け取る側（PC）の間に<strong>ブローカー</strong>と呼ばれる中継役を置くことで、素早くデータをやり取りできます。
-      </p>
-
-      <h3 class="sub-heading">Webブラウザとの連携（WebSocket）</h3>
-      <p>
-        今回のWeb画面では、ブラウザからリアルタイム通信を行う技術（WebSocket）とMQTTを組み合わせることで、画面を再読み込みしなくても照度メーターがなめらかに動くようになっています。
-      </p>
-
-      <h3 class="sub-heading">身近にある他の通信方式との違い</h3>
+      <h3>身近にある他の通信方式との違い</h3>
       <div class="table-wrapper">
         <table class="comparison-table">
           <thead>
@@ -192,7 +202,7 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </article>
 
     <div class="page-nav-actions">
       <a href="./game.html" class="secondary-button">← 前のページへ</a>
