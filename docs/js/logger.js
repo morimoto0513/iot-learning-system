@@ -2,7 +2,7 @@
 
 /**
  * 参加者ID管理および個人別学習ログ（CSV）出力ユーティリティ
- * 形式例: 1209_5ISATOU
+ * 形式例: 1209_5I_SATOU
  */
 const IoTLogger = (() => {
   const KEY_PARTICIPANT_ID = "iot_learning_participant_id";
@@ -18,7 +18,7 @@ const IoTLogger = (() => {
   function sanitizeSuffix(rawText) {
     return String(rawText || "")
       .trim()
-      .replace(/[^A-Za-z0-9]/g, "")
+      .replace(/[^A-Za-z0-9_]/g, "")
       .toUpperCase();
   }
 
@@ -73,7 +73,6 @@ const IoTLogger = (() => {
     localStorage.setItem(`${KEY_LOG_PREFIX}${id}`, JSON.stringify(record));
   }
 
-  // 理解度クイズ1・2の記録用（今後のクイズ実装でそのまま呼び出せます）
   function recordQuizResult(phase, quizPayload) {
     const record = ensureLogRecord();
     const entry = {
@@ -91,7 +90,6 @@ const IoTLogger = (() => {
     return record;
   }
 
-  // 協力型IoTゲームのプレイ結果記録用
   function recordGameRun(runPayload) {
     const record = ensureLogRecord();
     const runNumber = record.gameRuns.length + 1;
@@ -125,7 +123,6 @@ const IoTLogger = (() => {
     lines.push(["参加者ID", record.participantId, "登録日時", record.createdAt].map(escapeCsvCell).join(","));
     lines.push("");
 
-    // クイズ1
     lines.push(["【理解度クイズ1（体験前）】", "正答数", "問題数", "回答日時", "各問回答詳細"].map(escapeCsvCell).join(","));
     if (record.quizBefore) {
       lines.push([
@@ -140,7 +137,6 @@ const IoTLogger = (() => {
     }
     lines.push("");
 
-    // ゲームログ
     lines.push([
       "【協力型IoTゲーム記録】",
       "回数",
@@ -176,7 +172,6 @@ const IoTLogger = (() => {
     }
     lines.push("");
 
-    // クイズ2
     lines.push(["【理解度クイズ2（体験後）】", "正答数", "問題数", "回答日時", "各問回答詳細"].map(escapeCsvCell).join(","));
     if (record.quizAfter) {
       lines.push([
